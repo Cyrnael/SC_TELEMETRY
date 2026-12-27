@@ -1,4 +1,4 @@
-TÉLÉMÉTRIE PILOTE 1.2.1
+TÉLÉMÉTRIE PILOTE 1.2.2
 
 Projet non officiel et indépendant, pour Star Citizen. Il n'est ni approuvé ni
 soutenu par Roberts Space Industries ou Cloud Imperium Games.
