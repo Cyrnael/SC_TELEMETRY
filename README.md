@@ -6,7 +6,7 @@ Télémétrie pilote : un second écran pour Star Citizen, à pied et en cockpit
 
 ## Télécharger
 
-### [Télécharger Télémétrie pilote 1.2.2 pour Windows](https://github.com/Cyrnael/SC_TELEMETRY/raw/main/telechargement/Telemetrie-pilote.zip)
+### [Télécharger Télémétrie pilote 1.2.3 pour Windows](https://github.com/Cyrnael/SC_TELEMETRY/raw/main/telechargement/Telemetrie-pilote.zip)
 
 1. Fais un clic droit sur le fichier téléchargé, puis **Extraire tout**.
 2. Ouvre le dossier et double-clique sur **Telemetrie pilote.exe**. Le réglage à faire dans le jeu s'affiche à l'écran.
@@ -19,7 +19,7 @@ Le programme n'est pas signé, donc Windows peut afficher un avertissement au pr
 - À pied : situation (juridiction, zone d'armistice, CrimeStat, argent), santé, nourriture, eau, oxygène, radiation, intoxication, températures et air respirable, avec une alerte si l'oxygène est bas.
 - En cockpit : boucliers par côté, armes prêtes, leurres et brouilleurs, train d'atterrissage animé quand il est sorti ou en mouvement, VTOL quand il est actif, systèmes en panne, état du vaisseau, carburant et carburant quantique.
 - Dans l'atmosphère, et près du sol s'il n'y en a pas : hauteur au-dessus du sol, en kilomètres puis en mètres, et vitesse verticale.
-- En saut quantique : temps restant avant l'arrivée.
+- Saut quantique : calibrage et charge du moteur pendant la préparation, puis temps restant avant l'arrivée.
 - Alertes : missile, avec une voix, et train d'atterrissage sorti en vol.
 - Toujours : FPS à l'écran, FPS du serveur, ping et heure du PC.
 

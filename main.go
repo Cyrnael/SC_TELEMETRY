@@ -29,7 +29,7 @@ import (
 	"telemetriepilote/telemetry"
 )
 
-const version = "1.2.2"
+const version = "1.2.3"
 
 //go:embed all:ecran
 var embedded embed.FS
