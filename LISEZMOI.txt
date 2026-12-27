@@ -1,4 +1,4 @@
-TÉLÉMÉTRIE PILOTE 1.1.0
+TÉLÉMÉTRIE PILOTE 1.2.0
 
 Projet non officiel et indépendant, pour Star Citizen. Il n'est ni approuvé ni
 soutenu par Roberts Space Industries ou Cloud Imperium Games.
@@ -17,6 +17,12 @@ DÉMARRER
    - Local Services Access : Local Only
 3. Clique sur Game Telemetry Passphrase pour copier le code, puis colle-le dans
    la fenêtre du programme. Ce n'est à faire qu'une fois.
+
+SON
+La voix « alerte missile » est la voix française de Windows, sans Internet. Si un
+bouton orange le demande, clique dessus une fois. Pour couper ou remettre le son,
+bouge la souris dans la fenêtre : une cloche apparaît en haut à droite. Sans voix
+française dans Windows, trois bips remplacent la voix.
 
 TES DONNÉES
 Tout reste sur ce PC. Le programme n'envoie rien sur Internet. Le code est

@@ -39,6 +39,8 @@ func unprotect(b []byte) ([]byte, error) {
 	return take(o), nil
 }
 
+// L'option de lecture automatique laisse la voix « alerte missile » parler sans clic préalable.
+// Edge l'ignore s'il est déjà ouvert : l'écran propose alors un bouton.
 func openWindow(url string) {
 	if os.Getenv("TP_SANS_FENETRE") != "" {
 		return
@@ -46,7 +48,7 @@ func openWindow(url string) {
 	for _, v := range []string{"ProgramFiles(x86)", "ProgramFiles"} {
 		edge := filepath.Join(os.Getenv(v), `Microsoft\Edge\Application\msedge.exe`)
 		if _, err := os.Stat(edge); err == nil {
-			if err := exec.Command(edge, "--app="+url).Start(); err == nil {
+			if err := exec.Command(edge, "--app="+url, "--autoplay-policy=no-user-gesture-required").Start(); err == nil {
 				return
 			}
 		}

@@ -26,86 +26,101 @@ button:hover{background:linear-gradient(#ffffff45,#ffffff1f),rgb(var(--p)/.75)}b
 :focus-visible{outline:3px solid var(--a);outline-offset:3px}
 #bell{width:48px;height:48px;padding:0;display:grid;place-items:center;flex:none}#bell svg{width:24px}#bell[aria-pressed=true] .off{display:none}
 #clock{text-align:right;line-height:1.05;text-shadow:0 2px 14px #000b;flex:none}#clock b{font:600 clamp(38px,3.6vw,56px)/1 var(--n)}#clock small{display:block;font-size:15px}
-#scene{position:relative;display:grid;align-items:center;min-height:0}
-/* à pied */
-#vS{--r:.979}#vF{--r:.787}#vE{--r:.475;--h:100%}
-#foot{align-self:end;display:grid;gap:clamp(8px,1.8vh,20px);justify-items:center;height:100%;grid-template-rows:minmax(0,1fr) auto}
-#vit{display:flex;justify-content:center;gap:clamp(10px,5vw,96px);height:100%;width:100%}
-.v{display:grid;grid-template-rows:minmax(0,1fr) auto;justify-items:center;height:100%;max-height:560px;align-self:end;flex:0 1 auto}
-.o{position:relative;height:var(--h,80%);align-self:end;aspect-ratio:var(--r)}.o::before{content:"";position:absolute;left:-16%;right:-16%;bottom:-5%;height:16%;border-radius:50%;background:radial-gradient(closest-side,#000a,#0000)}
-.o img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:bottom}.o img+img{clip-path:inset(calc(100% - var(--k)*1%) -5% -5% -5%);transition:clip-path .8s}
-.v p{font:600 clamp(34px,4vw,60px)/1 var(--n);margin-top:10px;text-shadow:0 2px 16px #000c;white-space:nowrap}.v p span{font:500 clamp(16px,1.4vw,20px) Saira;margin-left:10px}
-.low p{color:var(--hot)}.mid p{color:var(--mid)}
-#env{display:flex;flex-wrap:wrap;justify-content:center;gap:4px clamp(18px,3.4vw,56px);padding:12px clamp(18px,2.6vw,36px)}#env div{text-align:center}
-#env dt{color:var(--dim);font-size:clamp(15px,.95vw,18px)}#env dd{font:600 clamp(22px,2vw,32px)/1.1 var(--n);white-space:nowrap}#env .bad dd{color:var(--hot)}
-/* cockpit */
-#fly{display:grid;grid-template-columns:minmax(170px,1fr) minmax(0,1.5fr) minmax(170px,1fr);gap:clamp(10px,2vw,36px);align-items:center;height:100%;perspective:1300px}
-#scene.alti #fly{grid-template-columns:minmax(150px,1fr) minmax(0,1.5fr) minmax(150px,1fr) clamp(190px,19vw,280px)}
-.side{display:grid;gap:clamp(10px,2vh,20px)}.side:first-child{transform:rotateY(16deg);transform-origin:left}#fuel{transform:rotateY(-16deg);transform-origin:right}
-.g{padding:clamp(10px,1.8vh,18px) 20px clamp(14px,2.4vh,24px);--c:var(--ok)}.g.mid{--c:var(--mid)}.g.low{--c:var(--hot)}
-.g b{display:block;font:600 clamp(36px,3.6vw,58px)/1 var(--n);margin:2px 0 clamp(8px,1.4vh,14px);color:var(--c)}
-.t{position:relative;height:18px;border-radius:9px;background:linear-gradient(#0009,#0003);box-shadow:inset 0 2px 5px #000b,0 1px 0 #ffffff2b}
-.t i{position:absolute;inset:3px auto 3px 3px;width:calc((100% - 6px)*var(--k)/100);border-radius:6px;background:linear-gradient(#ffffff8c,#fff0 45%,#0004),var(--c);transition:width .4s}
-.t u{position:absolute;top:-6px;bottom:-6px;width:12px;left:calc((100% - 12px)*var(--k)/100);border-radius:5px;background:linear-gradient(90deg,#b9c4c8,#fff 45%,#8d9a9f);box-shadow:0 3px 7px #000b;transition:left .4s}
-#hull{position:relative;height:100%;display:grid;place-items:center;container-type:size}
-#ship{position:relative;width:min(100cqw,100cqh*1.06);aspect-ratio:1.06}#ship img{position:absolute;inset:11% 14%;width:72%;height:78%;object-fit:contain;filter:drop-shadow(0 26px 22px #000a)}
-#ship svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}#ship path{fill:none;stroke-linecap:round}#ship text{font:600 25px var(--n);fill:var(--ink);text-anchor:middle;paint-order:stroke;stroke:rgb(var(--p)/.85);stroke-width:6px}
-#hull:has(#sys span) #ship{width:min(100cqw,(100cqh - 46px)*1.06);margin-bottom:46px}#sys{position:absolute;bottom:0;display:flex;flex-wrap:wrap;justify-content:center;gap:6px}#sys span{padding:5px 12px;border-radius:99px;background:var(--mid);color:#1f1204;font-weight:600;font-size:15px}#sys .hard{background:var(--hot)}
-#none{padding:16px 20px;max-width:36ch;text-align:center}
-#warp{position:absolute;inset:0;z-index:-1;overflow:hidden;background:radial-gradient(circle at 50% 46%,#1c7f92,#082833 38%,#030d13 78%)}
-#warp svg{position:absolute;left:50%;top:46%;width:2000px;height:2000px;margin:-1000px;opacity:0}
-#ring{position:relative;width:min(100cqw,100cqh);aspect-ratio:1;border-radius:50%;display:grid;place-content:center;text-align:center;background:radial-gradient(circle at 50% 28%,#1b5a68,#051a22 68%);box-shadow:inset 0 2px 2px #ffffff80,inset 0 -18px 40px #000a,0 30px 60px #000a}
-#ring svg{position:absolute;inset:3%;width:94%;height:94%}#dest{font-size:clamp(15px,4.6cqh,22px);justify-self:center;max-width:60cqmin;line-height:1.2}#eta{font:600 clamp(70px,36cqmin,190px)/.95 var(--n);text-shadow:0 .03em 0 #7fb9c4,0 .07em .12em #000b}#arr{font-size:clamp(15px,4.6cqh,22px)}
-#red{position:absolute;inset:0;z-index:-1;background:radial-gradient(circle at 50% 45%,#ff5236,#c01c08 45%,#5e0a02)}
-#misl{position:absolute;inset:0;z-index:3;display:grid;grid-template-rows:minmax(0,1fr) auto;justify-items:center;text-align:center;background:none}
-#misl img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 24px 18px #3009)}#misl b{white-space:nowrap;font:600 min(19cqw,30cqh)/.95 var(--n);text-shadow:0 .025em 0 #ffb7a6,0 .07em .12em #400b}
-#alt{height:100%;max-height:520px;padding:clamp(12px,2vh,20px) 20px;display:flex;flex-direction:column;--c:var(--a);grid-column:4;align-self:center}
-#alt.near{--c:var(--mid)}#alt.low{--c:var(--hot)}#alt.down{--c:var(--ok)}
-#altN{font:600 clamp(44px,4.6vw,72px)/1 var(--n);color:var(--c);white-space:nowrap}#altV{font-size:17px;min-height:24px}
-#tape{position:relative;flex:1;margin:14px 0 0 56px;border-radius:10px 10px 0 0;background:linear-gradient(90deg,#0009,#0002 40%,#0006);box-shadow:inset 0 3px 8px #000a,1px 0 0 #ffffff2b}
-#tape span{position:absolute;right:100%;margin-right:10px;transform:translateY(50%);color:var(--dim);font-size:15px;white-space:nowrap}
-#col{position:absolute;inset:auto 5px 0;border-radius:6px 6px 0 0;background:linear-gradient(90deg,#ffffff70,#fff0 35%,#0005),var(--c);opacity:.6}
-#mark{position:absolute;left:-7px;right:-7px;height:12px;margin-bottom:-6px;border-radius:6px;background:linear-gradient(#fff,#97a5aa);box-shadow:0 4px 9px #000c}
-#floor{height:22px;margin-left:49px;border-radius:5px 5px 12px 12px;background:linear-gradient(#fff5,#0004),repeating-linear-gradient(135deg,#a45f57 0 8px,#7d4149 8px 16px)}#alt.down #floor{background:linear-gradient(#fff7,#0003),var(--ok)}
-/* quête et fluidité */
-#band{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:clamp(12px,2vw,32px);perspective:1600px}#band>div{padding:clamp(12px,2vh,22px) clamp(18px,2vw,30px)}#band>div:first-child{transform:rotateY(4deg);transform-origin:left}#band>div:last-child{transform:rotateY(-6deg);transform-origin:right}
-#obj{font-size:clamp(17px,1.1vw,21px);margin:4px 0 10px}#steps{display:flex;gap:6px;margin-bottom:6px}#steps i{flex:1;height:12px;border-radius:6px;background:#0007;box-shadow:inset 0 2px 4px #000a,0 1px 0 #ffffff2b}#steps .ok,#steps .now{background:linear-gradient(#ffffff80,#fff0 50%,#0003),var(--ok);box-shadow:0 2px 5px #0008}#steps .now{background:linear-gradient(#ffffff80,#fff0 50%,#0003),var(--mid)}#info{color:var(--dim);font-size:clamp(15px,.95vw,18px)}
-#nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:8px}#nums b{display:block;font:600 clamp(38px,3.8vw,60px)/1 var(--n)}#nums span{color:var(--dim);font-size:clamp(15px,.95vw,18px)}#note{color:var(--dim);margin-top:8px;font-size:15px}
 #setup{align-self:center;justify-self:center;max-width:720px;padding:clamp(20px,4vh,40px) clamp(20px,3vw,44px)}#setup h2{font:600 clamp(30px,3.6vw,46px)/1.05 var(--n);color:var(--ink);margin-bottom:8px}#setup ol{margin:14px 0 18px;padding-left:24px}#setup li{margin-bottom:7px}
 #form{display:flex;flex-wrap:wrap;gap:10px;align-items:end}#form label{display:grid;gap:4px;flex:1 1 260px;color:var(--dim)}#form input{font:500 16px Saira,sans-serif;min-height:48px;padding:0 14px;border:1px solid #ffffff40;border-radius:12px;background:#0007;color:var(--ink)}#form button{background:linear-gradient(#ffffff80,#fff0 60%),var(--a);color:#07171d;font-weight:600;min-height:48px}#err{color:var(--hot);width:100%}#setup small{display:block;margin-top:18px;font-size:14px;color:var(--dim)}
+[hidden]{display:none!important}
 #demo{display:flex;flex-wrap:wrap;gap:10px 26px;padding:22px var(--pad) 28px;background:#06151c}#demo h2,#demo p{width:100%}#demo p{color:var(--dim);font-size:15px;max-width:90ch}#demo div{display:flex;flex-wrap:wrap;gap:8px;align-items:center}#demo span{color:var(--dim)}
 [hidden]{display:none!important}
-@media(max-width:1000px){#clock small{display:none}#scene.alti #fly{grid-template-columns:minmax(0,1fr) minmax(0,1fr) 190px}#scene.alti #hull{display:none}#scene.alti #hull:has(#ring:not([hidden]),#misl:not([hidden])){display:grid;grid-column:1/3;grid-row:1}#scene.alti #hull:has(#ring:not([hidden]),#misl:not([hidden]))~.side{display:none}#alt{grid-column:3}}
-@media(max-width:760px){#stage{overflow:visible;overflow:clip}header{flex-wrap:wrap}#place{order:5;width:100%}header>svg{margin-right:auto}#vit{height:auto;gap:10px}.v{height:auto;grid-template-rows:150px auto;flex:1}.v p{font-size:34px;text-align:center}.v p span{display:block;margin:0}#band{grid-template-columns:minmax(0,1fr)}#band>div,.side:first-child,#fuel{transform:none!important}
-#fly,#scene.alti #fly{grid-template-columns:repeat(2,minmax(0,1fr));height:auto}#hull,#scene.alti #hull{display:grid;grid-column:1/-1;grid-row:1;height:320px}#alt{grid-column:1/-1;height:320px;grid-row:3}.g{padding:12px 14px 18px}.g b{font-size:38px}}
-@media(prefers-reduced-motion:no-preference){#red{animation:m 1s ease-in-out infinite}@keyframes m{50%{opacity:.45}}#warp svg{animation:w 2.4s linear infinite;will-change:transform,opacity}#warp svg+svg{animation-delay:-1.2s}@keyframes w{0%{transform:scale(.25);opacity:0}30%{opacity:.9}100%{transform:scale(2.2);opacity:0}}}
-@media(prefers-reduced-motion:reduce){#warp svg{opacity:.7}}
+@media(max-width:760px){header{flex-wrap:wrap}#place{order:5;width:100%}header>svg{margin-right:auto}}
+
+/* ---------- Pages en jeu : dessinées en 1920 x 1080, puis mises à l'échelle de la fenêtre ---------- */
+#jeu{--ok:#8fe3c4;--mid:#f6c67f;--hot:#ff7d61;--bleu:#7fd0ff;--dim:#b4c5cc;position:relative;overflow:hidden;display:grid;grid-template-rows:132px minmax(0,1fr);font:22px/1.3 Saira,system-ui,sans-serif;background:radial-gradient(120% 90% at 50% 0,#17303d,#0b1a23 60%,#081319)}
+#jeu h2{font:500 24px/1.1 Saira,sans-serif}#jeu b{font:600 1em/1 var(--n)}
+.p{border-radius:28px;background:linear-gradient(155deg,#ffffff1c,#ffffff05 45%),#122732;box-shadow:inset 0 1px 0 #ffffff4d,inset 0 -1px 0 #0008,0 24px 44px -14px #000b}
+.in{background:#0a182199;box-shadow:inset 0 2px 7px #0009,0 1px 0 #ffffff1c;border-radius:18px}
+#top{position:relative;isolation:isolate;display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:24px;align-items:center;padding:0 44px;border-radius:0 0 28px 28px;overflow:hidden;box-shadow:inset 0 -1px 0 #ffffff59,0 26px 50px -10px #000b;background:radial-gradient(60% 160% at 50% 60%,#1c7f92,#082833 60%,#051a22)}
+#top i{position:absolute;inset:0;z-index:-1;background-size:cover}#top i+i{background:linear-gradient(#08182200 30%,#081822cc)}
+#lieu{font:600 58px/1.05 var(--n);text-shadow:0 3px 20px #000b;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}#lieu.long{font-size:42px}
+#hr{display:flex;align-items:center;gap:26px;text-shadow:0 3px 16px #000e,0 1px 3px #000a}#jeu #hr b{font-size:100px;letter-spacing:-.01em}#hr div{border-left:4px solid var(--mid);padding-left:24px;font-size:28px;line-height:1.2;font-weight:500}#hr span{display:block;white-space:nowrap}#hr span:first-letter{text-transform:uppercase}
+#fl{justify-self:end;display:flex;gap:38px;padding:10px 34px 11px;border-radius:22px;background:linear-gradient(155deg,#ffffff2e,#fff0 55%),#0a1c28d9;box-shadow:inset 0 1px 0 #ffffff66,0 18px 34px -8px #000a}#fl div{text-align:center;white-space:nowrap}#jeu #fl b{display:block;font-size:46px}#fl span{font-size:17px;color:var(--dim)}#fl p{max-width:300px;font-size:19px}
+#avis{position:absolute;top:140px;left:50%;transform:translateX(-50%);z-index:5;display:flex;gap:14px;white-space:nowrap}#avis span,#avis button{padding:10px 26px;border-radius:99px;font:600 24px/1.2 Saira;background:var(--hot);color:#2a0b04;box-shadow:0 10px 24px #000a;min-height:0}#avis button{background:var(--mid)}
+#son{position:absolute;right:52px;top:140px;z-index:5;width:60px;height:60px;padding:0;display:grid;place-items:center;opacity:0;pointer-events:none;transition:opacity .2s}#son svg{width:30px}#son[aria-pressed=true] .off{display:none}#son:focus-visible,#jeu.souris #son{opacity:1;pointer-events:auto}
+#page{min-height:0;display:grid;gap:22px;padding:22px 44px 34px;grid-template-rows:auto minmax(0,1fr) 132px;grid-template-columns:410px minmax(0,1fr)}
+#page.sol{grid-template-columns:410px minmax(0,1fr) 410px}#page.pied{grid-template-columns:minmax(0,1fr) 600px;column-gap:18px}
+#bande{grid-column:1/-1;height:66px;padding:0 30px;border-radius:20px;display:flex;justify-content:space-between;align-items:center;gap:20px;white-space:nowrap}#bande:empty{display:none}
+#bande div{display:flex;align-items:center;gap:10px;font-size:21px}.pied #bande{padding:0 40px}.pied #bande div{align-items:baseline;gap:14px;font-size:22px;color:var(--dim)}#jeu #bande b{font-size:36px;color:var(--c,var(--ink))}
+#bande i,#ar i{flex:none;width:20px;height:20px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#fff0 55%),var(--c);box-shadow:0 0 12px -1px var(--c)}#bande .mid,#bande .hot{color:var(--c);font-weight:600}
+.ok{--c:var(--ok)}.mid{--c:var(--mid)}.hot{--c:var(--hot)}.gris{--c:#8d9ba3}
+#bande{grid-row:1}#q,#si,#mid,#alt{grid-row:2}#bas{grid-row:3}
+/* quête */
+#q{padding:30px 32px;display:flex;flex-direction:column;min-height:0;overflow:hidden}#q h3{font:600 42px/1.12 var(--n);margin:8px 0 6px;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden;flex:none}.by{color:var(--dim);font-size:20px}
+#ob{margin-top:26px;font-size:25px;font-weight:500;line-height:1.28;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:5;overflow:hidden}#ob small{display:block;font:400 19px Saira;color:var(--dim)}
+#tm{margin:auto 0}#jeu #tm b{display:block;font-size:68px}#lb{display:flex;justify-content:space-between;color:var(--dim)}#pas{display:flex;gap:8px;margin-top:14px}#pas i{flex:1;height:18px;border-radius:9px;background:#0009;box-shadow:inset 0 2px 5px #000b,0 1px 0 #ffffff2e}#pas .ok,#pas .mid{background:linear-gradient(#ffffff80,#fff0 50%),var(--c);box-shadow:none}
+.pied #q{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto auto auto minmax(0,1fr) auto auto;column-gap:60px;padding:38px 44px 40px}.pied #q h2{font-size:26px}.pied #q h3{font-size:62px;-webkit-line-clamp:2}.pied .by{font-size:25px}
+.pied #tm{grid-area:1/2/4/3;text-align:right;margin:0}#jeu .pied #tm b{font-size:118px}.pied #ob{grid-column:1/3;align-self:center;margin-top:20px;padding:16px 28px 20px;border-radius:18px;background:#0a182199;box-shadow:inset 0 2px 7px #0009,0 1px 0 #ffffff1c;font-size:42px;-webkit-line-clamp:4}.pied #ob small{font-size:24px;margin-bottom:4px}
+.pied #lb{grid-column:1/3;grid-row:5;font-size:25px}.pied #pas{grid-column:1/3;grid-row:6}.pied #pas i{height:28px;border-radius:14px}
+/* situation */
+#si{padding:34px 26px 28px;display:flex;flex-direction:column;gap:20px}#si h2{padding-left:8px}#tl{flex:1;min-height:0;display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:minmax(0,1fr);gap:12px}#tl>div{padding:8px 20px;display:flex;flex-direction:column;justify-content:center;overflow:hidden}
+#tl small{font-size:21px;color:var(--dim);margin-bottom:8px}#jeu #tl b{font-size:48px;line-height:1.1;overflow-wrap:anywhere}#jeu #tl b.long{font-size:34px}#tl em{font:400 25px Saira;color:var(--dim)}#tl .oui{background:linear-gradient(#ffffff60,#fff0 60%),var(--ok)}#jeu #tl .oui *{color:#06231a}
+#cs{display:flex;align-items:center;gap:14px}#cs span{flex:1;display:flex;gap:7px}#cs i{flex:1;height:26px;border-radius:13px;background:#0009;box-shadow:inset 0 2px 5px #000b,0 1px 0 #ffffff2e}#cs .on{background:linear-gradient(#ffffff90,#fff0 55%),var(--hot)}
+/* centre du cockpit */
+#mid{position:relative;overflow:hidden;min-height:0;display:grid;grid-template-rows:minmax(0,1fr) auto}
+#nav{min-height:0;display:grid;grid-template-columns:minmax(0,1fr) 660px;padding:30px 34px 30px 0;gap:14px}#nav.seul{grid-template-columns:minmax(0,1fr);padding-right:0}.sol #nav{grid-template-columns:minmax(0,1fr) 356px;padding:26px 26px 26px 0}.sol #nav.seul{grid-template-columns:minmax(0,1fr);padding-right:0}
+#co{position:relative;min-height:0}#ship{position:absolute;inset:0 14px 44px 20px}.sol #ship{inset:0 4px 60px 8px}.al #ship{bottom:58px}#ship svg{width:100%;height:100%;display:block;overflow:visible}#ship path{fill:none;stroke-linecap:round}#ship text{font:600 30px var(--n);fill:var(--ink);text-anchor:middle}
+.ic{position:absolute;bottom:-10px;width:130px;text-align:center}.ic img{display:block;height:112px;margin:0 auto 6px;filter:drop-shadow(0 10px 10px #000a)}.ic span{font:600 22px/1.1 Saira;color:var(--ok);white-space:nowrap}#tr{left:16px}#vt{right:0}.sol .ic{width:112px}.sol .ic img{height:96px}.sol .ic span{font-size:20px}.sol #tr{left:8px}.al .ic img{height:90px}
+#vt.off img{opacity:.6}#vt.off span{color:var(--dim);font-weight:500}#vt.on img{filter:drop-shadow(0 0 16px #46b4ffcc) saturate(1.8)}
+#ar{display:flex;flex-direction:column;min-height:0}#nom{font:600 54px/1.05 var(--n);display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;flex:none}.sol #nom{font-size:38px}#jeu #ar h2{font-size:26px;margin:12px 0 10px}.sol #ar h2{font-size:22px!important}.al #ar h2{display:none}.al #nom{font-size:46px;margin-bottom:12px}.sol.al #nom{font-size:36px}
+#wl{flex:1;min-height:0;display:flex;flex-direction:column;gap:10px}#wl>div{flex:0 1 124px;min-height:0;overflow:hidden;border-radius:14px;display:grid;grid-template-columns:auto minmax(0,1fr) auto;column-gap:20px;align-content:center;align-items:center;padding:2px 26px}#wl i{grid-row:1/3;width:26px;height:26px}#wl span{font-size:30px;line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#jeu #wl b{font:600 25px/1.15 Saira;color:var(--c)}#wl em{grid-area:1/3/3/4;font:600 60px/1 var(--n)}
+.sol #wl>div{padding:2px 16px;column-gap:14px}.sol #wl i{width:20px;height:20px}.sol #wl span{font-size:20px}#jeu .sol #wl b{font-size:20px}.sol #wl em{font-size:40px}
+#wl.n5{gap:7px}#wl.n5 span{font-size:25px}#jeu #wl.n5 b{font-size:20px}#wl.n5 em{font-size:42px}.sol #wl.n5 span{font-size:18px}#jeu .sol #wl.n5 b{font-size:17px}.sol #wl.n5 em{font-size:32px}
+#cm{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:14px;margin-top:auto;padding-top:14px}#cm div{border-radius:14px;display:flex;align-items:center;justify-content:space-between;padding:8px 26px 10px}#cm small{font-size:26px;color:var(--dim)}#jeu #cm b{font-size:60px}.sol #cm{gap:10px}.sol #cm div{display:block;padding:7px 16px 9px}.sol #cm small{font-size:19px;display:block}#jeu .sol #cm b{font-size:46px}.al #cm{padding-top:8px}#jeu .al #cm b{font-size:44px}#jeu .sol.al #cm b{font-size:34px}.al #cm div{padding-block:4px 6px}
+#po div{height:80px;display:grid;place-items:center;text-align:center;font:600 46px/1 var(--n);color:#2b1a02;background:linear-gradient(#ffffff70,#fff0 60%),var(--mid)}#po div+div{border-top:3px solid #2b1a0266}#po em{font:500 .62em Saira;margin-left:1em}#po:has(div+div) div{height:64px;font-size:40px}
+/* saut quantique et missile */
+#saut{position:absolute;inset:0;display:grid;place-items:center;overflow:hidden;background:radial-gradient(circle,#1c7f92,#0a303c 46%,#07171f)}#saut>svg{position:absolute;left:50%;top:50%;width:2000px;height:2000px;margin:-1000px;opacity:0}
+#ring{position:relative;width:560px;height:560px;border-radius:50%;display:grid;place-content:center;text-align:center;font-size:30px;background:radial-gradient(circle at 50% 28%,#1b5a68,#051a22 68%);box-shadow:inset 0 2px 2px #ffffff80,inset 0 -18px 40px #000a,0 30px 60px #000a}#ring svg{position:absolute;inset:3%;width:94%}#dest{max-width:400px;line-height:1.15}#eta{font:600 210px/.95 var(--n);text-shadow:0 .03em 0 #7fb9c4,0 .07em .12em #000b}#eta.long{font-size:160px}
+#misl{position:absolute;inset:0;z-index:3;display:grid;grid-template-rows:minmax(0,1fr) auto;justify-items:center;text-align:center;padding:44px 30px 34px;background:radial-gradient(circle at 50% 42%,#ff5236,#c01c08 52%,#7d1206)}#misl::before{content:"";position:absolute;inset:0;background:#5e0a02;opacity:0}#misl img{position:relative;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 28px 20px #3009)}#jeu #misl b{position:relative;white-space:nowrap;font-size:170px;line-height:.95;text-shadow:0 .025em 0 #ffb7a6,0 .07em .12em #400b}.sol #misl b{font-size:150px!important}
+#jeu.x{background:radial-gradient(120% 90% at 50% 0,#5a140b,#2b0a07 60%,#170403)}.x .p{background:linear-gradient(155deg,#ffffff1c,#ffffff05 45%),#35120e}.x .in{background:#1a060599}.x #top i+i{background:linear-gradient(#a01505aa,#5a0a02dd)}
+/* hauteur du sol */
+#alt{padding:28px 34px 22px;display:flex;flex-direction:column;text-align:center;min-height:0}#altN{font:600 118px/1 var(--n);margin-top:6px;white-space:nowrap;color:var(--c)}#altN small{font-size:.55em}#altN.long{font-size:96px}.loin{--c:var(--bleu)}#altV{font-size:30px;font-weight:500}#alt svg{flex:1;min-height:0;width:100%;display:block}
+/* ligne du bas */
+#bas{grid-column:1/-1;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:24px}.pied #bas{gap:18px}.k{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:22px;align-items:center;padding:10px 30px}.k img{width:104px;height:98px;object-fit:contain;filter:drop-shadow(0 12px 12px #000a)}.k b{display:block;color:var(--c);white-space:nowrap}#jeu .k b{font-size:68px;margin-top:4px}
+.pied .k{padding:10px 18px 10px 20px;column-gap:12px}.pied .k img{width:92px;height:96px}#jeu .pied .k h2{font-size:23px}#jeu .pied .k b{font-size:58px}#jeu .pied .k .mot{font-size:44px;line-height:1.3}
+#oa{position:absolute;left:44px;right:44px;bottom:188px;height:80px;border-radius:0 0 28px 28px;display:grid;place-items:center;font:600 50px/1 var(--n);background:linear-gradient(#ffffff50,#fff0 60%),#e2452b;z-index:2}.o2 #q,.o2 #si{padding-bottom:104px!important}
+/* fenêtre haute ou étroite */
+.haut #top{grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto auto;padding:16px 30px 18px;gap:8px 24px}.haut#jeu{grid-template-rows:232px minmax(0,1fr)}.haut #hr{grid-column:1/-1;grid-row:2;justify-self:center}.haut #avis,.haut #son{top:240px}
+.haut #page{grid-template-columns:minmax(0,1fr)!important;grid-template-rows:none;grid-auto-rows:auto;align-content:start;padding:20px 28px 28px}.haut #page:not(.pied){align-content:stretch;grid-template-rows:auto auto minmax(560px,1fr) auto auto}.haut #page.sol{grid-template-rows:auto auto minmax(560px,1fr) 480px auto}.haut #bande{height:auto;min-height:66px;flex-wrap:wrap;padding:14px 26px;gap:12px 30px}.haut #q{min-height:430px}.haut #si{min-height:430px}.haut #mid,.haut #si{grid-row:3}.haut #alt{grid-row:4}.haut #oa{grid-row:4}.haut #bas{grid-row:5}
+.haut #nav,.haut .sol #nav{grid-template-columns:minmax(0,1fr) 440px;padding-right:24px}.haut #nav.seul{grid-template-columns:minmax(0,1fr)}.haut #wl span{font-size:24px}.haut #bas{grid-auto-flow:row;grid-template-columns:repeat(2,minmax(0,1fr))}.haut .pied #bas{grid-template-columns:repeat(3,minmax(0,1fr))}.haut .k{min-height:128px}.haut #oa{position:static}.haut .o2 #q,.haut .o2 #si{padding-bottom:34px!important}
+.haut #ring{width:500px;height:500px}.haut #cm div{display:block}.haut #po div{font-size:38px}.haut #po:has(div+div) div{font-size:32px}
+@media(prefers-reduced-motion:no-preference){#misl:not([hidden])::before{animation:m 1s ease-in-out infinite}@keyframes m{50%{opacity:.55}}#saut:not([hidden])>svg{animation:w 2.4s linear infinite;will-change:transform,opacity}#saut>svg+svg{animation-delay:-1.2s}@keyframes w{0%{transform:scale(.25);opacity:0}30%{opacity:.9}100%{transform:scale(2.2);opacity:0}}}
+@media(prefers-reduced-motion:reduce){#saut>svg{opacity:.7}}
 </style></head><body>
-<div id="stage"><div id="sky"></div><div id="warp" hidden></div><div id="red" hidden></div>
+<div id="stage"><div id="sky"></div>
 <header><svg viewBox="0 0 44 44" role="img" aria-label="Télémétrie pilote, projet non officiel"><title>Télémétrie pilote. Projet non officiel et indépendant, ni approuvé ni soutenu par Roberts Space Industries ou Cloud Imperium Games.</title><circle cx="22" cy="22" r="21" fill="#f4c78e"/><circle cx="22" cy="22" r="16" fill="#071e22"/><path d="M6.6 26.500a16 16 0 0 0 30.800 0Q22 19 6.600 26.500z" fill="#ff7a5c"/><path d="M12 24l19-12-7 17-3.500-6z" fill="#f6efdf"/><path d="M31 12l-10.500 11L24 29z" fill="#8fd6d0"/></svg><h1 id="place"></h1><span id="link" role="status"></span><button id="bell" aria-pressed="false" aria-label="Alertes sonores" title="Alertes sonores"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 17V11a6 6 0 0 1 12 0v6l1.500 2h-15zM10 21.500h4"/><path class="off" d="M3 3l18 18"/></svg></button><div id="clock"><b></b><small></small></div></header>
 <section id="setup" class="glass" hidden><h2 id="sT"></h2><p id="sP"></p><ol id="sL"><li>Dans Star Citizen, ouvre <b>Options</b>, puis <b>Comms, FOIP, VR &amp; Head Tracking</b>, et descends tout en bas.</li><li>Mets <b>Game Telemetry</b> sur <b>Yes</b>.</li><li>Mets <b>Game Telemetry Debug Info</b> sur <b>Yes</b>, pour les FPS et le ping.</li><li>Laisse <b>Game Telemetry Actions</b> sur <b>No</b> et <b>Local Services Access</b> sur <b>Local Only</b>.</li><li>Clique sur <b>Game Telemetry Passphrase</b> pour copier le code, puis colle-le ici.</li></ol>
 <form id="form"><label>Code copié dans le jeu<input id="code" type="password" autocomplete="off" spellcheck="false" maxlength="140"></label><button>Connecter</button><p id="err" role="alert" hidden></p></form><small>Projet non officiel et indépendant. Il n'est ni approuvé ni soutenu par Roberts Space Industries ou Cloud Imperium Games. Les valeurs du jeu restent sur ce PC.</small></section>
-<main id="scene"><div id="foot" hidden><div id="vit"><div class="v" id="vS"><div class="o"><img src="img/sante-vide.webp" alt=""><img src="img/sante.webp" alt=""></div><p><b></b><span>Santé</span></p></div><div class="v" id="vF"><div class="o"><img src="img/faim-vide.webp" alt=""><img src="img/faim.webp" alt=""></div><p><b></b><span>Nourriture</span></p></div><div class="v" id="vE"><div class="o"><img src="img/eau-vide.webp" alt=""><img src="img/eau.webp" alt=""></div><p><b></b><span>Eau</span></p></div></div><dl id="env" class="glass"></dl></div>
-<div id="fly" hidden><div class="side"><div class="g glass" id="gH"><h2>État du vaisseau</h2><b></b><div class="t"><i></i><u></u></div></div><div class="g glass" id="gB"><h2>Boucliers</h2><b></b><div class="t"><i></i><u></u></div></div></div>
-<div id="hull"><div id="ship"><svg viewBox="-265 -250 530 500" role="img" aria-label="Boucliers par côté"><g id="arcs"></g></svg><img src="img/vaisseau.webp" alt=""><svg viewBox="-265 -250 530 500" aria-hidden="true"><g id="arcT"></g></svg></div><p id="none" class="glass" hidden>Le jeu ne transmet ni l'état ni les boucliers de ce véhicule.</p><div id="sys"></div>
-<div id="ring" hidden><svg viewBox="0 0 370 370" aria-hidden="true"><circle cx="185" cy="185" r="174" fill="none" stroke="#0008" stroke-width="16"/><circle id="arc" cx="185" cy="185" r="174" pathLength="100" fill="none" stroke="#f6c67f" stroke-width="16" stroke-dasharray="0 100" transform="rotate(-90 185 185)"/></svg><div id="dest"></div><div id="eta"></div><div id="arr"></div></div>
-<div id="misl" hidden role="alert"><img src="img/missile.webp" alt=""><b>Alerte missile</b></div></div>
-<div class="side" id="fuel"><div class="g glass" id="gC"><h2>Carburant</h2><b></b><div class="t"><i></i><u></u></div></div><div class="g glass" id="gQ"><h2>Carburant quantique</h2><b></b><div class="t"><i></i><u></u></div></div></div>
-<div id="alt" class="glass" hidden role="img" aria-label="Altimètre vertical"><div id="altN"></div><div id="altV"></div><div id="tape"><div id="ticks"></div><div id="col"></div><div id="mark"></div></div><div id="floor"></div></div></div>
-</main>
-<section id="band"><div class="glass"><h2>Quête suivie</h2><h3 id="title"></h3><p id="obj"></p><div id="steps"></div><div id="info"></div></div>
-<div class="glass"><h2>Fluidité</h2><div id="nums"><div><b></b><span>FPS à l'écran</span></div><div><b></b><span>FPS du serveur</span></div><div><b></b><span>ms de ping</span></div></div><p id="note" hidden>Active « Game Telemetry Debug Info » dans le jeu pour recevoir ces valeurs.</p></div></section></div>
+</div>
+<main id="jeu" hidden><header id="top"><i id="ciel"></i><i></i><h1 id="lieu"></h1><div id="hr"><b></b><div><span></span><span></span></div></div><div id="fl"><div><b></b><span>FPS à l'écran</span></div><div><b></b><span>FPS du serveur</span></div><div><b></b><span>ms de ping</span></div><p id="note" hidden>Active « Game Telemetry Debug Info » dans le jeu pour voir les FPS et le ping.</p></div></header>
+<div id="avis"><span id="gel" role="status" hidden>Flux interrompu, dernières valeurs figées</span><button id="act" hidden>Clique ici une fois pour activer la voix</button></div><button id="son" aria-label="Voix et sons" title="Voix et sons"></button>
+<div id="page"><div id="bande" class="p"></div>
+<section id="q" class="p"><h2>Quête suivie</h2><h3 id="title"></h3><div id="don" class="by"></div><div id="ob"><small>Objectif en cours</small><span></span></div><div id="tm"><b></b><span class="by">avant la fin de la quête</span></div><div id="lb"><span>Objectifs remplis</span><span></span></div><div id="pas"></div></section>
+<section id="si" class="p"><h2>Situation</h2><div id="tl"><div class="in"><small>Juridiction</small><b id="jur"></b></div><div class="in" id="arm"><small>Zone d'armistice</small><b></b></div><div class="in"><small>CrimeStat</small><div id="cs"><b></b><span><i></i><i></i><i></i><i></i><i></i></span></div></div><div class="in"><small>Argent</small><b><span id="uec"></span> <em>aUEC</em></b></div></div></section>
+<section id="mid" class="p"><div id="nav"><div id="co"><div id="ship"><svg viewBox="-300 -236 600 472" role="img" aria-label="Vaisseau et boucliers par côté"><g fill="none" stroke="#5ab8f03c" stroke-width="2"><ellipse rx="230" ry="180"/><ellipse rx="189" ry="148"/><ellipse rx="123" ry="96" fill="#46b4ff1c"/></g><g id="arcs"></g><image id="holo" href="img/holo.webp" x="-189" y="-146" width="378" height="275"/><g id="arcT"></g></svg></div><div id="tr" class="ic" hidden><img src="img/train.webp" alt=""><span>Train sorti</span></div><div id="vt" class="ic" hidden><img alt=""><span></span></div></div>
+<div id="ar"><div id="nom"></div><h2>Armes</h2><div id="wl"></div><div id="cm"></div></div></div><div id="po" role="status"></div>
+<div id="saut" hidden><div id="ring"><svg viewBox="0 0 370 370" aria-hidden="true"><circle cx="185" cy="185" r="174" fill="none" stroke="#0008" stroke-width="16"/><circle id="arc" cx="185" cy="185" r="174" pathLength="100" fill="none" stroke="#f6c67f" stroke-width="16" stroke-dasharray="0 100" transform="rotate(-90 185 185)"/></svg><div id="dest"></div><div id="eta"></div><div id="arr"></div></div></div>
+<div id="misl" hidden role="alert"><img src="img/missile.webp" alt=""><b>Alerte missile</b></div></section>
+<section id="alt" class="p" hidden><h2>Hauteur au-dessus du sol</h2><div id="altN"></div><div id="altV"></div><svg viewBox="0 0 342 430" aria-hidden="true"><ellipse id="omb" cx="171" cy="364" fill="var(--c)"/><g id="pts" fill="#8fd6ff"></g><ellipse cx="171" cy="364" rx="128" ry="22" fill="none" stroke="var(--c)" stroke-width="3.5"/><g id="fil" stroke="var(--c)" stroke-width="4" stroke-linecap="round"><path stroke-dasharray="2 11"/><path/></g><image id="bas2" href="img/holo-bas.webp" x="31" width="280" height="83"/></svg></section>
+<div id="oa" role="alert" hidden>Attention, oxygène bas</div><div id="bas"></div></div></main>
 <nav id="demo" aria-label="Tester la démo"><h2>Tester la démo</h2><div id="bFoot"><span>À pied</span></div><div id="bFly"><span>En vol</span></div><div><button id="cut" aria-pressed="false">Couper le flux</button></div><p>L'heure est celle de ton PC. Toutes les autres valeurs, les lieux et les quêtes sont simulés, au format sc.game.telemetry.v1 publié pour Star Citizen Alpha 5.0.0. Projet non officiel et indépendant, ni approuvé ni soutenu par Roberts Space Industries ou Cloud Imperium Games.</p></nav>
 <script>
 {
-const $=i=>document.getElementById(i),nf=(v,d=0)=>v.toLocaleString('fr-FR',{maximumFractionDigits:d,minimumFractionDigits:d}).replace('-','−');
+const $=i=>document.getElementById(i),nf=(v,d=0)=>v.toLocaleString('fr-FR',{maximumFractionDigits:d,minimumFractionDigits:d}).replace('-','−').replace(/\u202f/g,'\u00a0');
 const put=(e,t)=>{if(e.textContent!==t)e.textContent=t};
 
 /* ---------- Source simulée : à remplacer par la source « jeu », même format de trame ---------- */
 const SIT={
- lune:{n:'Avant-poste',loc:["Lune d'Ambre",'Avant-poste Kestrel'],p:.9,g:.8,ext:22,air:true},
- glace:{n:'Planète glacée',loc:['Boréa','Glacier nord'],p:.6,g:1.1,ext:-74,air:false},
- eva:{n:'Sortie EVA',loc:['Boréa','Épave dérivante'],p:0,g:0,ext:-118,air:false},
+ lune:{n:'Avant-poste',loc:["Lune d'Ambre",'Avant-poste Kestrel'],p:.9,g:.8,ext:22,air:true,jur:"Lune d'Ambre",arm:1},
+ glace:{n:'Planète glacée',loc:['Boréa','Glacier nord'],p:.6,g:1.1,ext:-74,air:false,jur:'Boréa',o2:55,bt:35.4,tox:1},
+ eva:{n:'Sortie EVA',loc:['Boréa','Épave dérivante'],p:0,g:0,ext:-118,air:false,o2:18,bt:36.4},
  decollage:{n:'Décollage',fly:1,loc:["Lune d'Ambre","Ciel d'Ambre"],air:.6,sp:140},
  atterrissage:{n:'Atterrissage',fly:1,loc:["Lune d'Ambre",'Avant-poste Kestrel'],air:.9,sp:40},
  croisiere:{n:'Croisière',fly:1,loc:["Lune d'Ambre","Orbite d'Ambre"],air:0,sp:820},
@@ -131,17 +146,18 @@ class SimSource{
   if(c)this.hull=Math.max(.68,this.hull-dt*.03);const sf=c?[.5+.35*Math.sin(T/3),.92,Math.max(.12,.8-T*.04),.7]:[1,1,1,1];
   const up=this.key==='decollage',dn=this.key==='atterrissage',ra=up?(T<2?0:Math.min(9000,1.6*(T-2)**2.4)):dn?Math.max(0,T<28?620*(1-T/28)**2.1:0):0,on0=up?T<2:dn&&T>=28,vs=(ra-(this.ra??ra))/dt;this.ra=ra;
   const f={header:{sequence:++this.seq,game_time_unix_ms:Math.round(this.clock)},...(this.ev.length&&{events:{events:this.ev.splice(0)}}),
-   actor:{vitals:{health:{current:this.key==='eva'?64:100,max:100},oxygen:{current:98,max:100},hunger:{current:this.hun,max:100},thirst:{current:this.thi,max:100},body_temperature:{current:37,max:45},heart_rate:80,gravity:s.g??1,pressure:s.p??1,intoxication_level:0},
-    state:{locomotion:'ACTOR_LOCOMOTION_STATE_'+(s.fly?'SEATED':this.key==='eva'?'EVA':'ON_FOOT'),...(s.fly&&{crew_role:'ACTOR_CREW_ROLE_PILOT',seat_name:'Siège pilote',operator_mode:'ACTOR_OPERATOR_MODE_'+(c?'COMBAT':this.key==='quantum'?'QUANTUM_NAVIGATION':'FLIGHT')}),uec_balance:this.uec,crime_stat:0,player_name:'Pilote_Demo',
-     location:{hierarchy:['Système de démonstration',...s.loc].map(n=>({id:id(n),display_name:n})),armistice_zone:false},
+   actor:{vitals:{health:{current:this.key==='eva'?64:100,max:100},oxygen:{current:s.o2??100,max:100},hunger:{current:this.hun,max:100},thirst:{current:this.thi,max:100},body_temperature:{current:s.bt??37,max:45},heart_rate:80,gravity:s.g??1,pressure:s.p??1,intoxication_level:s.tox||0},
+    state:{locomotion:'ACTOR_LOCOMOTION_STATE_'+(s.fly?'SEATED':this.key==='eva'?'EVA':'ON_FOOT'),...(s.fly&&{crew_role:'ACTOR_CREW_ROLE_PILOT',seat_name:'Siège pilote',operator_mode:'ACTOR_OPERATOR_MODE_'+(c?'COMBAT':this.key==='quantum'?'QUANTUM_NAVIGATION':'FLIGHT')}),uec_balance:this.uec,crime_stat:c?2:0,player_name:'Pilote_Demo',
+     location:{hierarchy:['Système de démonstration',...s.loc].map(n=>({id:id(n),display_name:n})),...(s.jur&&{jurisdiction:{id:id(s.jur),display_name:s.jur}}),armistice_zone:!!s.arm},
      tracked_contract:{revision:this.rev,...(send&&{details:{contract_id:id(Q[0]),title:Q[0],giver_name:Q[1],...(QS.done<3&&{current_objective:{text:Q[3][QS.done]}}),objectives_completed:QS.done,objectives_total:3,ends_at_unix_ms:Math.round(QS.q0+95*60000)}})}},
     environment:{external_temperature:s.ext??(s.air?14:-150),ambient_radiation_rate:this.key==='eva'?2.4:0,breathable_atmosphere:s.fly?true:s.air}},
    game:{state:'GAME_STATE_IN_GAME',menu_open:false,game_mode:'SC_Default',debug:this.deb}};
   if(s.fly){const q=this.key==='quantum',go=q&&T>=4&&T<95,al=q&&T<4,left=95-T;
    f.vehicle={state:{name:'Vaisseau de démonstration',class_name:'DEMO_Ship',manufacturer:'Démo',type:'VEHICLE_TYPE_SPACESHIP',lights_enabled:true,health:this.hull,
-    shields:{level:sf.reduce((a,b)=>a+b)/4,faces:sf},annunciators:{...(c&&{thr:'ANNUNCIATOR_STATE_MINOR_ON'}),misl:'ANNUNCIATOR_STATE_'+(c&&T%12>2&&T%12<9?'MAJOR_FLASHING':'NOMINAL')},
-    flight:{state:{is_landed:on0,gear:'VEHICLE_COMPONENT_DEPLOYMENT_STATE_'+(dn||up&&T<6?'DEPLOYED':'RETRACTED')},instruments:{speed:s.sp,hydrogen_fuel:this.h2,quantum_fuel:this.qf,atmospheric_density:s.air,heading:120,...((up||dn)&&{altitude:ra+640}),radar_altitude:ra,vertical_speed_indicator:vs}},
+    shields:{level:sf.reduce((a,b)=>a+b)/4,faces:sf},doors:{open_state:'DOOR_OPEN_STATE_'+(up&&T<9?'OPENED':'CLOSED'),lock_state:'DOOR_LOCK_STATE_LOCKED'},annunciators:{...Object.fromEntries(['pwr','wpn','thr','shld','cool','qdrv','radr'].map(k=>[k,'ANNUNCIATOR_STATE_'+(c&&k==='thr'?'MINOR_ON':'NOMINAL')])),misl:'ANNUNCIATOR_STATE_'+(c&&T%12>2&&T%12<9?'MAJOR_FLASHING':'NOMINAL')},
+    flight:{state:{is_landed:on0,gear:'VEHICLE_COMPONENT_DEPLOYMENT_STATE_'+(dn||up&&T<30?'DEPLOYED':'RETRACTED'),vtol:'VEHICLE_COMPONENT_DEPLOYMENT_STATE_'+(dn||up&&T<30?'DEPLOYED':'RETRACTED')},instruments:{speed:s.sp,hydrogen_fuel:this.h2,quantum_fuel:this.qf,atmospheric_density:s.air,heading:120,...((up||dn)&&{altitude:ra+640}),radar_altitude:ra,vertical_speed_indicator:vs}},
     quantum_travel:{state:'QUANTUM_TRAVEL_STATE_'+(al?'ALIGNING':go?'TRAVELING':q&&T<101?'COOLDOWN':'IDLE'),spool_ratio:al?T/4:0,calibration_ratio:al?T/4:0,...((al||go)&&{destination:{id:'stationcobalt',display_name:'Station Cobalt'}}),...(go&&{eta_seconds:left,remaining_distance_m:left*4e8})}}}}
+  if(s.fly){const pr=!(up||dn);f.weapons={preset_index:0,preset_name:'Tout',weapons:[...Array(4).fill('Canon lourd démo'),...Array(8).fill('Gatling démo'),...Array(6).fill('Défense rapprochée démo')].map((name,i)=>({name,is_powered:true,ready_to_fire:pr&&!(c&&(i===5||i===6)),contained_in_preset:i<12})),countermeasures:[{type:'COUNTERMEASURE_TYPE_DECOY',amount:c?14:50},{type:'COUNTERMEASURE_TYPE_NOISE',amount:c?3:20}]}}
   return f}}
 
 /* ---------- Réception : aucune valeur n'est estimée ---------- */
@@ -156,8 +172,8 @@ const on=f=>{ // reçoit chaque trame, quelle que soit la source
 const LIVE=location.protocol==='http:';let etat='connexion';
 const STEPS={sans_code:['Relie Star Citizen','À faire une seule fois.'],code_refuse:['Code refusé','Le jeu a refusé ce code. Copie-le à nouveau dans les options, puis colle-le ici.'],jeu_absent:['Star Citizen ne répond pas','Lance le jeu et vérifie que Game Telemetry est sur Yes. La connexion se fera toute seule.'],connexion:['Connexion au jeu…',''],arrete:['Programme arrêté','Ferme cette fenêtre, puis relance Télémétrie pilote.'],attente:['Connecté au jeu',"L'écran s'affichera quand ton personnage sera en jeu."]};
 const setup=live=>{const inGame=live&&!!last?.actor,k=etat==='connecte'?(inGame||last?.actor&&!live?'':'attente'):etat,ask=k==='sans_code'||k==='code_refuse';
- $('setup').hidden=!k;$('scene').hidden=$('band').hidden=!!k;if(k){put($('place'),'Télémétrie pilote');sky('orbite')}$('sL').hidden=$('form').hidden=!ask;if(k){put($('sT'),STEPS[k][0]);put($('sP'),STEPS[k][1])}
- $('link').className=etat==='connecte'&&live?'':'off';$('link').hidden=etat==='connecte'&&live&&!k;put($('link'),etat!=='connecte'?'Non connecté':live?'Connecté au jeu':'Flux interrompu, dernières valeurs figées')};
+ voir(!k);$('sL').hidden=$('form').hidden=!ask;if(k){put($('sT'),STEPS[k][0]);put($('sP'),STEPS[k][1])}
+ $('link').className=etat==='connecte'&&live?'':'off';$('gel').hidden=!!k||live;put($('link'),etat!=='connecte'?'Non connecté':live?'Connecté au jeu':'Flux interrompu, dernières valeurs figées')};
 const post=(u,b)=>fetch(u,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(b||{})});
 const connectLive=()=>{$('demo').hidden=true;
  const es=new EventSource('flux');es.addEventListener('etat',e=>{etat=e.data;if(etat!=='connecte'){last=null;lastAt=0}render()});es.addEventListener('trame',e=>on(JSON.parse(e.data)));es.addEventListener('recharger',()=>location.reload());es.onerror=()=>{etat='arrete';last=null;lastAt=0;render()};
@@ -167,69 +183,105 @@ const connectLive=()=>{$('demo').hidden=true;
 const mmss=x=>{x=Math.max(0,Math.ceil(x));return Math.floor(x/60)+':'+String(x%60).padStart(2,'0')},hm=t=>new Date(t).toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'});
 const dur=ms=>{const m=Math.floor(ms/60000);return m<60?m+' min':Math.floor(m/60)+' h '+String(m%60).padStart(2,'0')};
 const rays=()=>'<svg viewBox="-1000 -1000 2000 2000" aria-hidden="true">'+Array.from({length:90},()=>{const a=Math.random()*6.283,r=190+Math.random()*700,l=40+Math.random()*150,c=['#8fd6d0','#f6efdf','#f4c78e'][Math.random()*3|0];return`<path d="M${(Math.cos(a)*r).toFixed()} ${(Math.sin(a)*r).toFixed()}L${(Math.cos(a)*(r+l)).toFixed()} ${(Math.sin(a)*(r+l)).toFixed()}" stroke="${c}" stroke-width="${(1+Math.random()*3).toFixed(1)}" stroke-linecap="round"/>`}).join('')+'</svg>';
-let bell=false,rang=false,ac,range=0,img,warp=false;
-const ding=()=>{if(!bell||!ac)return;[0,.22,.44].forEach((d,i)=>{const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+d;o.frequency.value=[660,880,1100][i];g.gain.setValueAtTime(.18,t);g.gain.exponentialRampToValueAtTime(.001,t+.35);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+.36)})};
-const siren=()=>{if(!bell||!ac)return;[0,.18,.36].forEach(d=>{const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+d;o.type='square';o.frequency.value=980;g.gain.setValueAtTime(.12,t);g.gain.setValueAtTime(0,t+.1);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+.11)})};
-let alarm=false,sirenAt=0;
+
+/* Voix : une voix française de Windows, installée sur le PC. Une voix en ligne n'est jamais utilisée. */
+let bell=true,rang=false,ac,alarm=false,sirenAt=0;try{bell=localStorage.son!=='0'}catch{}
+const SY=self.speechSynthesis,FEM=/hortense|julie|denise|eloise|vivienne|am[eé]lie|audrey|aurelie|marie|virginie|female|femme/i;
+const voix=()=>SY?.getVoices().find(v=>v.localService&&/^fr/i.test(v.lang)&&FEM.test(v.name));SY?.getVoices();
+const dire=t=>{const v=voix();if(!v)return false;if(SY.speaking||SY.pending)return true;const u=new SpeechSynthesisUtterance(t);u.voice=v;u.lang=v.lang;u.rate=1.05;SY.speak(u);return true};
+const bips=(L,type,vol,fin)=>{ac||=new AudioContext();ac.resume();L.forEach(([d,hz])=>{const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+d;o.type=type;o.frequency.value=hz;g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.001,t+fin);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+fin+.01)})};
+const ding=()=>bell&&bips([[0,660],[.22,880],[.44,1100]],'sine',.18,.35);
+const alerte=()=>bell&&(dire('Alerte missile')||bips([[0,980],[.18,980],[.36,980]],'square',.12,.11)); // sans voix française de femme : trois bips
 const missile=f=>/_(MINOR|MAJOR)_/.test(f?.vehicle?.state?.annunciators?.misl||''); // voyant « incoming missile » du vaisseau
-const sky=p=>{if(p!==img){img=p;document.body.dataset.pic=p;$('sky').style.backgroundImage=`url(img/${p}.webp)`}};
-const lvl=x=>x<=.25?'low':x<=.5?'mid':'';
-const gauge=(id,x,base)=>{const e=$(id);e.hidden=x==null;if(x==null)return;x=Math.min(1,Math.max(0,x));e.className=base+' '+lvl(x);put(e.querySelector('b'),nf(Math.floor(x*100+1e-4))+' %');return x};
-// objets 3D : la partie pleine monte entre le bas et le haut utile de l'image
-const TOP={vS:[0,100],vF:[0,81],vE:[1,82]};
-const vital=(id,g)=>{const x=gauge(id,g&&g.max>0?g.current/g.max:null,'v');if(x!=null){const[a,b]=TOP[id];$(id).style.setProperty('--k',(a+(b-a)*x).toFixed(1))}};
-const bar=(id,x)=>{x=gauge(id,x,'g glass');if(x!=null)$(id).style.setProperty('--k',(x*100).toFixed(1))};
+
+/* Pages en jeu : dessinées pour 1920 x 1080 (1080 de large si la fenêtre est haute), agrandies ou réduites d'un bloc */
+const J=$('jeu');const taille=()=>{const w=innerWidth,h=innerHeight,haut=w/h<1.15,z=haut?w/1080:Math.min(w/1920,h/1080);J.classList.toggle('haut',haut);J.style.zoom=z;J.style.width=w/z+'px';J.style[haut?'minHeight':'height']=h/z+'px';J.style[haut?'height':'minHeight']='auto'};
+addEventListener('resize',taille);taille();
+const voir=jeu=>{$('stage').hidden=jeu;J.hidden=!jeu;$('setup').hidden=jeu;if(!jeu&&!document.body.dataset.pic){document.body.dataset.pic='orbite';$('sky').style.backgroundImage='url(img/orbite.webp)';put($('place'),'Télémétrie pilote')}};
+const cls=(e,c)=>{if(e.className!==c)e.className=c},html=(e,h)=>{if(e._h!==h){e._h=h;e.innerHTML=h}},esc=t=>String(t).replace(/[&<>"]/g,c=>'&#'+c.charCodeAt()+';');
+const pct=x=>Math.floor(Math.min(1,Math.max(0,x))*100+1e-4),niv=x=>x<=25?'hot':x<=50?'mid':'ok',part=g=>g&&g.max>0?pct(g.current/g.max):null;
+const carte=(img,nom,v,c,mot)=>v==null?'':`<section class="p k ${c}">${img?`<img src="img/${img}.webp" alt="">`:''}<div><h2>${nom}</h2><b class="${mot?'mot':''}">${v}</b></div></section>`,jauge=(img,nom,x)=>carte(img,nom,x==null?null:x+' %',niv(x));
+
 // boucliers : ordre du jeu = avant, arrière, gauche, droite ; 1 face (bulle), 2 (avant, arrière) ou 4
-const RX=236,RY=212,pt=d=>{const t=d*Math.PI/180;return(RX*Math.sin(t)).toFixed(1)+' '+(-RY*Math.cos(t)).toFixed(1)};
-const FACES={1:[[-179.9,179.9]],2:[[-84,84],[96,264]],4:[[-40,40],[140,220],[-130,-50],[50,130]]};let faceK='';
-const shields=f=>{const k=(f||[]).map(x=>Math.floor(x*100+1e-4)).join();if(k===faceK)return;faceK=k;const A=FACES[f?.length]||[];
- $('arcs').innerHTML=A.map(([a,b],i)=>{const d=`M${pt(a)}A${RX} ${RY} 0 ${b-a>180?1:0} 1 ${pt(b)}`,x=f[i]*100,c={low:'var(--hot)',mid:'var(--mid)'}[lvl(f[i])]||'var(--a)';return`<path d="${d}" stroke="#0009" stroke-width="17"/><path d="${d}" stroke="#ffffff30" stroke-width="13"/>`+(x>0?`<path d="${d}" pathLength="100" stroke="${c}" stroke-width="13" stroke-dasharray="${x} 200" stroke-dashoffset="${(x-100)/2}"/><path d="${d}" pathLength="100" stroke="#ffffff8c" stroke-width="3" transform="translate(0 -3)" stroke-dasharray="${x} 200" stroke-dashoffset="${(x-100)/2}"/>`:'')}).join('');
- $('arcT').innerHTML=A.length>1?A.map(([a,b],i)=>{const t=(a+b)/2*Math.PI/180;return`<text x="${(RX*Math.sin(t)).toFixed()}" y="${(-RY*Math.cos(t)+9).toFixed()}">${Math.floor(f[i]*100+1e-4)} %</text>`}).join(''):''};
-const SYS={pwr:'Énergie',wpn:'Armes',thr:'Propulseurs',shld:'Boucliers',cool:'Refroidissement',qdrv:'Moteur quantique',radr:'Radar'};let sysK='';
-const systems=n=>{const L=Object.keys(SYS).map(k=>[k,/_(MINOR|MAJOR)_/.exec(n?.[k]||'')?.[1]]).filter(x=>x[1]),k=L.join();if(k===sysK)return;sysK=k;$('sys').innerHTML=L.map(([k,l])=>`<span class="${l==='MAJOR'?'hard':''}">${SYS[k]} : ${l==='MAJOR'?'problème grave':'problème léger'}</span>`).join('')};
+const RX=256,RY=200,pt=d=>{const t=d*Math.PI/180;return(RX*Math.sin(t)).toFixed(1)+' '+(-RY*Math.cos(t)).toFixed(1)};
+const FACES={1:[[-179.9,179.9]],2:[[-84,84],[96,264]],4:[[-40,40],[140,220],[-130,-50],[50,130]]};
+const shields=f=>{const L=(f||[]).map(pct),A=FACES[L.length]||[];
+ html($('arcs'),A.map(([a,b],i)=>{const d=`M${pt(a)}A${RX} ${RY} 0 ${b-a>180?1:0} 1 ${pt(b)}`,x=L[i],k=`pathLength="100" stroke-dasharray="${x} 200" stroke-dashoffset="${(x-100)/2}"`;return`<path d="${d}" stroke="#0009" stroke-width="22"/><path d="${d}" stroke="#ffffff26" stroke-width="17"/>`+(x>0?`<path d="${d}" ${k} stroke="var(--${niv(x)})" stroke-width="17"/><path d="${d}" ${k} stroke="#ffffff90" stroke-width="4" transform="translate(0 -4)"/>`:'')}).join(''));
+ html($('arcT'),A.map(([a,b],i)=>{const t=(a+b)/2*Math.PI/180,x=RX*Math.sin(t),y=-RY*Math.cos(t);return`<rect x="${(x-43).toFixed()}" y="${(y-21).toFixed()}" width="86" height="42" rx="21" fill="#14262f" stroke="var(--${niv(L[i])})" stroke-width="2"/><text x="${x.toFixed()}" y="${(y+11).toFixed()}">${L[i]} %</text>`}).join(''))};
+const SYS={pwr:'Énergie',wpn:'Armes',thr:'Propulseurs',shld:'Boucliers',cool:'Refroidissement',qdrv:'Moteur quantique',radr:'Radar'};
+const systemes=(n,d)=>Object.keys(SYS).map(k=>{const m=/_(NOMINAL|OFF|MINOR|MAJOR)/.exec(n?.[k]||'')?.[1];return m?`<div class="${{NOMINAL:'ok',OFF:'gris',MINOR:'mid',MAJOR:'hot'}[m]}"><i></i>${SYS[k]}${{NOMINAL:'',OFF:' : éteint',MINOR:' : problème léger',MAJOR:' : problème grave'}[m]}</div>`:''}).join('')+(d?`<div class="${d==='OPENED'?'mid':'ok'}"><i></i>${d==='OPENED'?'Porte ouverte':'Portes fermées'}</div>`:'');
+// armes : les armes identiques sont regroupées
+const armes=w=>{const G=new Map;for(const a of w?.weapons||[]){const n=a.name||'Arme',g=G.get(n)||{n:0,ok:0,on:0};g.n++;g.ok+=!!a.ready_to_fire;g.on+=!!a.is_powered;G.set(n,g)}
+ const L=[...G],vu=L.length>5?L.slice(0,4):L;cls($('wl'),L.length>4?'n5':'');
+ html($('wl'),vu.map(([n,g])=>`<div class="in ${g.ok===g.n?'ok':g.on||g.ok?'mid':'gris'}"><i></i><span>${esc(n)}</span><b>${g.n===1?g.ok?'Prête':g.on?'Pas prête':'Éteinte':g.ok?`${g.ok} ${g.ok>1?'prêtes':'prête'} sur ${g.n}`:g.on?'Pas prêtes':'Éteintes'}</b><em>× ${g.n}</em></div>`).join('')+(L.length>vu.length?`<div class="in gris"><i></i><span>Et ${L.length-vu.length} autres types d'armes</span></div>`:''));
+ const C={DECOY:['Leurres',5],NOISE:['Brouilleurs',5]},S={};for(const c of w?.countermeasures||[]){const k=/TYPE_(DECOY|NOISE)/.exec(c.type)?.[1];if(k)S[k]=(S[k]||0)+(c.amount||0)}
+ html($('cm'),Object.keys(C).filter(k=>k in S).map(k=>`<div class="in"><small>${C[k][0]}</small><b${S[k]<=C[k][1]?' style="color:var(--mid)"':''}>${S[k]}</b></div>`).join(''));return L.length+Object.keys(S).length>0};
+// hauteur : vaisseau en points au-dessus du sol, plus sensible près du sol
+$('pts').innerHTML=Array.from({length:9*25},(_,n)=>{const z=(n/25|0)/8,i=n%25-12,x=171+i*20*(.55+z*.75);return x>4&&x<338?`<circle cx="${x.toFixed(1)}" cy="${(340+z*z*70+z*12).toFixed(1)}" r="${(1+z*1.1).toFixed(1)}" opacity="${(.35+.5*z).toFixed(2)}"/>`:''}).join('');
+const hauteur=(h,pose,vz)=>{const k=Math.sqrt(Math.min(h,200)/200),y=356-k*250,F=$('fil').children;cls($('alt'),'p '+(pose?'ok':h<=50?'mid':'loin'));
+ html($('altN'),pose?'Posé':nf(h,h<20?1:0)+' <small>m</small>');put($('altV'),pose?'Tu es au sol':Math.abs(vz)<.3?'Stable':(vz<0?'Descend':'Monte')+' de '+nf(Math.abs(vz),Math.abs(vz)<9.95?1:0)+' m/s');
+ $('bas2').setAttribute('y',(y-79).toFixed(1));$('omb').setAttribute('rx',(128-k*52).toFixed(1));$('omb').setAttribute('ry',(22-k*9).toFixed(1));$('omb').setAttribute('opacity',(.42-.24*k).toFixed(2));
+ const v=y<342;F[0].setAttribute('d',v?`M171 ${(y+4).toFixed(1)}V362`:'');F[1].setAttribute('d',v?`M156 ${(y+4).toFixed(1)}h30`:'')};
+const CIEL={planete:'center 36%',glace:'center 34%',orbite:'center 62%',eva:'center 40%'};let warp=false,bas=false;
+const POS=/_(DEPLOYED|DEPLOYING|RETRACTING)$/;
+
 const render=()=>{
- const D0=new Date(),ck=$('clock').children;put(ck[0],hm(D0));put(ck[1],D0.toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'}));
- const live=Date.now()-lastAt<(LIVE?2500:1000);if(LIVE)setup(live);else{$('link').className=live?'':'off';put($('link'),live?'Données simulées':'Flux interrompu, dernières valeurs figées')}
- const ms=!!live&&missile(last);if(ms!==alarm){alarm=ms;$('misl').hidden=$('red').hidden=!ms;sirenAt=0}if(ms&&Date.now()-sirenAt>1000){sirenAt=Date.now();siren()}
- if(!last||!live)return;
- const f=last,a=f.actor,v=f.vehicle?.state,q=v?.quantum_travel,go=q?.state==='QUANTUM_TRAVEL_STATE_TRAVELING',fl=v?.flight,ai=fl?.instruments,gd=!!fl?.state?.is_landed,sa=!go&&!!ai&&v.type!=='VEHICLE_TYPE_GROUND'&&(gd||ai.altitude!=null&&ai.radar_altitude<20000);
- // image selon le lieu
- const e=a?.environment,vi=a?.vitals,ground=v?sa:a?.state?.locomotion==='ACTOR_LOCOMOTION_STATE_ON_FOOT',pic=ground?(e?.external_temperature<0?'glace':'planete'):v||!a?'orbite':'eva';
- sky(pic);
- put($('place'),q?.state==='QUANTUM_TRAVEL_STATE_ALIGNING'?`Alignement ${nf((q.calibration_ratio||0)*100)} %`:a?.state?.location?.hierarchy?.at(-1)?.display_name||'Télémétrie pilote');
- // à pied et en EVA : nourriture, eau, santé et environnement
- $('foot').hidden=!!v||!vi;$('fly').hidden=!v;
- if(!v&&vi){vital('vS',vi.health);vital('vF',vi.hunger);vital('vE',vi.thirst)}
- const ev=!v&&e&&vi?[['Température',nf(e.external_temperature)+' °C'],['Air',e.breathable_atmosphere?'Respirable':'Irrespirable',!e.breathable_atmosphere],['Pression',nf(vi.pressure,2)+' atm'],['Gravité',nf(vi.gravity,2)+' G'],['Radiation',nf(e.ambient_radiation_rate,1)]]:[],E=$('env');
- E.hidden=!ev.length;if(ev.length&&!E.children.length)E.innerHTML='<div><dt></dt><dd></dd></div>'.repeat(5);ev.forEach((x,i)=>{const c=E.children[i];put(c.children[0],x[0]);put(c.children[1],x[1]);c.className=x[2]?'bad':''});
- // cockpit : ce que le véhicule ne transmet pas reste masqué
- if(v){bar('gH',v.health);bar('gB',v.shields?.level);bar('gC',ai?.hydrogen_fuel);bar('gQ',ai?.quantum_fuel);shields(v.shields?.faces);systems(go||ms?null:v.annunciators);
-  const no=v.health==null&&!v.shields;$('none').hidden=go||ms||!no;$('ship').hidden=go||ms||no;$('ring').hidden=!go}
+ const live=Date.now()-lastAt<(LIVE?2500:1000);if(LIVE)setup(live);else{voir(true);$('gel').hidden=live}
+ const D0=new Date(),ck=$('clock').children;if(J.hidden){put(ck[0],hm(D0));put(ck[1],D0.toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'}));if(document.title!=='Télémétrie pilote')document.title='Télémétrie pilote';alarm=false;return}
+ const H=$('hr');put(H.children[0],hm(D0));put(H.children[1].children[0],D0.toLocaleDateString('fr-FR',{weekday:'long'}));put(H.children[1].children[1],D0.toLocaleDateString('fr-FR',{day:'numeric',month:'long'}));
+ $('act').hidden=!bell||!LIVE||navigator.userActivation?.hasBeenActive!==false;
+ const ms=!!live&&missile(last);if(ms!==alarm){alarm=ms;sirenAt=0}if(ms&&Date.now()-sirenAt>2200){sirenAt=Date.now();alerte()}
+ if(!last||!live){$('misl').hidden=true;J.classList.remove('x');return}
+ const f=last,a=f.actor,v=f.vehicle?.state,q=v?.quantum_travel,go=q?.state==='QUANTUM_TRAVEL_STATE_TRAVELING',fl=v?.flight,ai=fl?.instruments,terre=v?.type==='VEHICLE_TYPE_GROUND',pose=!!fl?.state?.is_landed;
+ // la hauteur n'apparaît que près du sol : 200 m, avec une marge pour ne pas clignoter
+ bas=!go&&!!ai&&!terre&&(pose||ai.altitude!=null&&ai.radar_altitude<(bas?220:200));
+ const e=a?.environment,vi=a?.vitals,st=a?.state,ground=v?bas||ai?.altitude!=null&&ai.radar_altitude<20000:st?.locomotion==='ACTOR_LOCOMOTION_STATE_ON_FOOT',pic=ground?(e?.external_temperature<0?'glace':'planete'):v||!a?'orbite':'eva';
+ J.classList.toggle('x',ms);const C=$('ciel'),cp=go?'':pic;if(C.dataset.p!==cp){C.dataset.p=cp;C.style.background=cp?`url(img/${cp}.webp) ${CIEL[cp]}/cover`:'none';C.nextElementSibling.hidden=!cp}
+ const lieu=q?.state==='QUANTUM_TRAVEL_STATE_ALIGNING'?`Alignement ${nf((q.calibration_ratio||0)*100)} %`:st?.location?.hierarchy?.at(-1)?.display_name||'Télémétrie pilote';put($('lieu'),lieu);cls($('lieu'),lieu.length>22?'long':'');
+ const ox=v?null:part(vi?.oxygen),o2=ox!=null&&ox<=25;cls($('page'),v?bas?'sol':'':o2?'pied o2':'pied');
+ $('si').hidden=!!v;$('mid').hidden=!v;$('alt').hidden=!bas;$('oa').hidden=!o2;
+ if(!v){
+  const bt=vi?.body_temperature?.current; // seuils de couleur du SDK officiel : 35,5 / 35 et 38 / 39
+  html($('bande'),(e?`<div><span>Température extérieure</span><b>${nf(e.external_temperature)} °C</b></div><div class="${e.breathable_atmosphere?'':'hot'}"><span style="color:var(--dim);font-weight:400">Air respirable</span><b>${e.breathable_atmosphere?'Oui':'Non'}</b></div>`:'')+(vi?.body_temperature?.max>0?`<div class="${bt<=35||bt>=39?'hot':bt<=35.5||bt>=38?'mid':''}"><span style="color:var(--dim);font-weight:400">Température du corps</span><b>${nf(bt,1)} °C</b></div>`:''));
+  const ju=st?.location?.jurisdiction?.display_name||'Aucune',az=!!st?.location?.armistice_zone,cr=st?.crime_stat||0;put($('jur'),ju);cls($('jur'),ju.length>18?'long':'');cls($('arm'),'in'+(az?' oui':''));put($('arm').lastChild,az?'Oui':'Non');
+  const cs=$('cs').children;put(cs[0],String(cr));cs[0].style.color=cr?'var(--hot)':'';[...cs[1].children].forEach((x,i)=>cls(x,i<cr?'on':''));put($('uec'),nf(Number(st?.uec_balance||0)));
+  const ra=e?.ambient_radiation_rate,to=Math.min(3,Math.max(0,vi?.intoxication_level||0));
+  html($('bas'),jauge('coeur','Santé',part(vi?.health))+jauge('burger','Nourriture',part(vi?.hunger))+jauge('verre','Eau',part(vi?.thirst))+jauge('o2-bulles','Oxygène',ox)+carte('radiation','Radiation',ra==null?null:nf(ra,1),ra>=.05?'mid':'ok')+carte('gelule','Intoxication',vi?['Aucune','Légère','Forte','Surdose'][to]:null,['ok','mid','hot','hot'][to],1))
+ }else{
+  // cockpit : ce que le véhicule ne transmet pas reste masqué
+  const po=/OPEN_STATE_(OPENED|CLOSED)/.exec(v.doors?.open_state||'')?.[1],tr=fl?.state?.gear||'',vt=/STATE_(?!UNSP)/.test(fl?.state?.vtol||'')?fl.state.vtol:'';
+  html($('bande'),systemes(v.annunciators,po));
+  const al=[po==='OPENED'&&!pose&&!terre&&'Attention, porte ouverte',/_DEPLOYED$/.test(tr)&&!pose&&!bas&&!terre&&"<span>Attention, train d'atterrissage sorti<em>Rentre-le pour voler plus vite</em></span>"].filter(Boolean);
+  html($('po'),al.map(x=>`<div>${x}</div>`).join(''));$('mid').classList.toggle('al',al.length>0&&!go);$('po').hidden=go;
+  put($('nom'),v.name||v.class_name||'Ton vaisseau');const w=armes(f.weapons);$('wl').previousElementSibling.hidden=!f.weapons?.weapons?.length;$('nav').classList.toggle('seul',!w&&!v.name);
+  shields(v.shields?.faces);$('holo').style.display=terre?'none':'';$('tr').hidden=!POS.test(tr);put($('tr').lastChild,/DEPLOYING/.test(tr)?'Train : sortie':/RETRACTING/.test(tr)?'Train : rentrée':'Train sorti');
+  $('vt').hidden=!vt;if(vt){const on=/STATE_DEPLOY/.test(vt);if($('vt').dataset.k!==String(on)){$('vt').dataset.k=on;cls($('vt'),'ic '+(on?'on':'off'));$('vt').firstChild.src=`img/vtol-${on?'on':'off'}.webp`;put($('vt').lastChild,on?'VTOL ON':'VTOL OFF')}}
+  const p=x=>x==null?null:pct(x);html($('bas'),jauge(terre?'':'holo',terre?'État du véhicule':'État du vaisseau',p(v.health))+jauge('bouclier','Boucliers',p(v.shields?.level))+jauge('fuel','Carburant',p(ai?.hydrogen_fuel))+jauge('quantum','Carburant quantique',p(ai?.quantum_fuel)));
+  if(bas)hauteur(pose?0:Math.max(0,ai.radar_altitude),pose,ai.vertical_speed_indicator||0)
+ }
+ $('misl').hidden=!ms;
  // saut quantique
- if(go!==warp){warp=go;$('warp').hidden=!go;$('stage').style.setProperty('--o',go?.94:.74);$('warp').innerHTML=go?rays()+rays():''}
+ if(go!==warp){warp=go;$('saut').hidden=!go;$('saut').querySelectorAll(':scope>svg').forEach(x=>x.remove());if(go)$('saut').insertAdjacentHTML('afterbegin',rays()+rays())}
  const eta=q?.eta_seconds;
- if(go){put($('dest'),q.destination?.display_name||'Saut en cours');put($('eta'),eta==null?'…':mmss(eta));put($('arr'),eta==null?'':'Arrivée à '+hm(Date.now()+eta*1000));$('arc').setAttribute('stroke-dasharray',(total&&q.remaining_distance_m!=null?100*(1-q.remaining_distance_m/total):0).toFixed(1)+' 100');if(eta<=15&&!rang){rang=true;ding()}}else rang=false;
+ if(go){put($('dest'),q.destination?.display_name||'Saut en cours');const t=eta==null?'…':mmss(eta);put($('eta'),t);cls($('eta'),t.length>4?'long':'');put($('arr'),eta==null?'':'Arrivée à '+hm(Date.now()+eta*1000));$('arc').setAttribute('stroke-dasharray',(total&&q.remaining_distance_m!=null?100*(1-q.remaining_distance_m/total):0).toFixed(1)+' 100');if(eta<=15&&!rang){rang=true;ding()}}else rang=false;
  const tt=ms?'MISSILE':go&&eta!=null?mmss(eta)+' avant arrivée':'Télémétrie pilote';if(document.title!==tt)document.title=tt;
- // altimètre
- $('alt').hidden=!sa;$('scene').className=sa?'alti':'';
- if(sa){const h=gd?0:Math.max(0,ai.radar_altitude),R=[50,200,1000,5000,20000];while(range>0&&h<R[range-1]*.85)range--;while(range<4&&h>R[range]*.97)range++;const m=R[range],y=Math.min(100,h/m*100)+'%',vz=ai.vertical_speed_indicator||0;
-  $('alt').className='glass '+(gd?'down':h<=20?'low':h<=100?'near':'');put($('altN'),gd?'Posé':nf(h,h<20?1:0)+' m');put($('altV'),gd?'Contact au sol':Math.abs(vz)<.3?'Stable':(vz<0?'Descend':'Monte')+' de '+nf(Math.abs(vz),Math.abs(vz)<10?1:0)+' m/s');
-  if($('ticks').dataset.m!=m){$('ticks').dataset.m=m;$('ticks').innerHTML=[0,.2,.4,.6,.8,1].map(k=>`<span style="bottom:${k*100}%">${k?nf(m*k):'Sol'}</span>`).join('')}
-  $('mark').style.bottom=y;$('col').style.height=y}
  // quête suivie
- const Q=quest,n=Q?.objectives_total||0,d=Q?.objectives_completed||0,sk=d+'/'+n;put($('title'),Q?Q.title:'Aucune quête suivie');put($('obj'),Q?Q.current_objective?.text||'Aucun objectif actif':'');
- if($('steps').dataset.k!==sk){$('steps').dataset.k=sk;$('steps').innerHTML=n<=20?Array.from({length:n},(_,i)=>`<i class="${i<d?'ok':i===d?'now':''}"></i>`).join(''):''}
- put($('info'),Q?`${d} ${d>1?'objectifs remplis':'objectif rempli'} sur ${n}`+(Q.ends_at_unix_ms?`, il reste ${dur(Math.max(0,Q.ends_at_unix_ms-f.header.game_time_unix_ms))}`:''):'');
+ const Q=quest,n=Q?.objectives_total||0,d=Q?.objectives_completed||0,fin=Q?.ends_at_unix_ms;put($('title'),Q?Q.title||'Quête sans titre':'Aucune quête suivie');put($('don'),Q?.giver_name?'Donnée par '+Q.giver_name:'');
+ $('ob').hidden=!Q;put($('ob').lastChild,Q?.current_objective?.text||'Aucun objectif actif');$('tm').style.visibility=fin?'':'hidden';if(fin)put($('tm').firstChild,dur(Math.max(0,fin-f.header.game_time_unix_ms)));
+ $('lb').style.visibility=$('pas').style.visibility=n?'':'hidden';put($('lb').lastChild,d+' sur '+n);html($('pas'),n<=20?Array.from({length:n},(_,i)=>`<i class="${i<d?'ok':i===d?'mid':''}"></i>`).join(''):`<i class="ok" style="flex:${d}"></i><i style="flex:${n-d}"></i>`);
  // fluidité
- const g=f.game?.debug,N=$('nums').children;[g?.fps,g?.server?.fps,g?.network?.ping_ms].forEach((x,i)=>put(N[i].firstChild,x==null?'–':nf(x)));$('note').hidden=!!g};
+ const g=f.game?.debug,N=$('fl').children;[g?.fps,g?.server?.fps,g?.network?.ping_ms].forEach((x,i)=>{put(N[i].firstChild,x==null?'–':nf(x));N[i].hidden=!g});$('note').hidden=!!g};
 
 const src=new SimSource(Date.now());let cut=false;
 const mark=()=>document.querySelectorAll('[data-s]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.s===src.key));
 for(const[k,s]of Object.entries(SIT)){const b=document.createElement('button');b.dataset.s=k;b.id='s-'+k;b.textContent=s.n;b.onclick=()=>{src.set(k);mark();scrollTo({top:0})};$(s.fly?'bFly':'bFoot').append(b)}
-$('bell').onclick=()=>{bell=!bell;$('bell').setAttribute('aria-pressed',bell);if(bell){ac||=new AudioContext();ac.resume();ding()}};
+$('son').innerHTML=$('bell').innerHTML;
+const son=v=>{bell=v;try{localStorage.son=v?'1':'0'}catch{}for(const b of[$('bell'),$('son')])b.setAttribute('aria-pressed',v)};son(bell);
+for(const b of[$('bell'),$('son')])b.onclick=()=>{son(!bell);if(bell)dire('Voix activée')||ding();else SY?.cancel()};$('act').onclick=()=>{dire('Voix activée')||ding()};
+let sourisT;J.onmousemove=()=>{J.classList.add('souris');clearTimeout(sourisT);sourisT=setTimeout(()=>J.classList.remove('souris'),2500)};
 $('cut').onclick=()=>{cut=!cut;cut?src.stop():src.start(on);$('cut').setAttribute('aria-pressed',cut);put($('cut'),cut?'Rétablir le flux':'Couper le flux')};
 if(LIVE)connectLive();else{mark();on(src.next());src.start(on)}
-const loop=()=>{render();setTimeout(loop,$('alt').hidden?250:50)};loop();
-self.__sim={SimSource,SIT};
+const loop=()=>{render();setTimeout(loop,J.hidden||$('alt').hidden?250:50)};loop();
+self.__sim={SimSource,SIT,on,src};
 }
 </script></body></html>
