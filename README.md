@@ -6,7 +6,7 @@ Télémétrie pilote : un second écran pour Star Citizen, à pied et en cockpit
 
 ## Télécharger
 
-### [Télécharger Télémétrie pilote 1.2.0 pour Windows](https://github.com/Cyrnael/SC_TELEMETRY/raw/main/telechargement/Telemetrie-pilote.zip)
+### [Télécharger Télémétrie pilote 1.2.1 pour Windows](https://github.com/Cyrnael/SC_TELEMETRY/raw/main/telechargement/Telemetrie-pilote.zip)
 
 1. Fais un clic droit sur le fichier téléchargé, puis **Extraire tout**.
 2. Ouvre le dossier et double-clique sur **Telemetrie pilote.exe**. Le réglage à faire dans le jeu s'affiche à l'écran.
@@ -15,11 +15,12 @@ Le programme n'est pas signé, donc Windows peut afficher un avertissement au pr
 
 ## Ce qu'il affiche
 
-- À pied : quête suivie, situation (juridiction, zone d'armistice, CrimeStat, argent), santé, nourriture, eau, oxygène, radiation, intoxication, températures et air respirable, avec une alerte si l'oxygène est bas.
-- En cockpit : boucliers par côté, armes prêtes, leurres et brouilleurs, train d'atterrissage, VTOL, portes, systèmes en panne, état du vaisseau, carburant et carburant quantique.
-- Près du sol : hauteur et vitesse verticale.
+- Quête suivie : titre, donneur, objectif en cours, sa progression et l'heure de fin.
+- À pied : situation (juridiction, zone d'armistice, CrimeStat, argent), santé, nourriture, eau, oxygène, radiation, intoxication, températures et air respirable, avec une alerte si l'oxygène est bas.
+- En cockpit : boucliers par côté, armes prêtes, leurres et brouilleurs, train d'atterrissage animé, VTOL quand il est actif, systèmes en panne, état du vaisseau, carburant et carburant quantique.
+- Dans l'atmosphère, et près du sol s'il n'y en a pas : hauteur au-dessus du sol, en kilomètres puis en mètres, et vitesse verticale.
 - En saut quantique : temps restant avant l'arrivée.
-- Alertes : missile, avec une voix, porte ouverte et train d'atterrissage sorti en vol.
+- Alertes : missile, avec une voix, et train d'atterrissage sorti en vol.
 - Toujours : FPS à l'écran, FPS du serveur, ping et heure du PC.
 
 Une valeur que le jeu ne transmet pas n'est pas affichée. Le vaisseau en points est une création originale, la même pour tous les vaisseaux : seul le nom affiché vient du jeu. La voix est la voix française installée dans Windows, sans Internet. Sans cette voix, trois bips la remplacent.
