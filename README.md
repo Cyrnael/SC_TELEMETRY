@@ -4,6 +4,15 @@ Télémétrie pilote : un second écran pour Star Citizen, à pied et en cockpit
 
 **Projet non officiel et indépendant. Il n'est ni approuvé ni soutenu par Roberts Space Industries ou Cloud Imperium Games.**
 
+## Télécharger
+
+### [Télécharger Télémétrie pilote 1.1.0 pour Windows](https://github.com/Cyrnael/SC_TELEMETRY/raw/main/telechargement/Telemetrie-pilote.zip)
+
+1. Fais un clic droit sur le fichier téléchargé, puis **Extraire tout**.
+2. Ouvre le dossier et double-clique sur **Telemetrie pilote.exe**. Le réglage à faire dans le jeu s'affiche à l'écran.
+
+Le programme n'est pas signé, donc Windows peut afficher un avertissement au premier lancement.
+
 ## Ce qu'il affiche
 
 - À pied : santé, nourriture, eau, température, air, pression, gravité et radiation.
@@ -40,6 +49,7 @@ L'écran se trouve dans `ecran/`. Il est intégré au programme, mais un dossier
 | `fauxjeu/` | Faux serveur de jeu pour les tests (code de test : `Bon-Code_42`) |
 | `outils/trames.js` | Enregistre les trames simulées `frames.json` lues par le faux serveur |
 | `outils/decors/` | Scripts Blender qui calculent les images |
+| `telechargement/` | Programme prêt à installer |
 | `licences/` | Licences des composants |
 
 ## Licences

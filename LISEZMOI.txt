@@ -37,4 +37,4 @@ car le jeu ne transmet ni leur distance ni leur vitesse.
 LICENCES
 Le format des données vient du Star Citizen SDK, sous les « Star Citizen
 Developer Terms and Licence » : voir le dossier licences. Usage gratuit et non
-commercial. Aide et questions : dans le projet Claude où ce programme a été fait.
+commercial. Aide et questions : https://github.com/Cyrnael/SC_TELEMETRY/issues

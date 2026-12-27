@@ -7,3 +7,4 @@ journal.txt
 node_modules/
 __pycache__/
 outils/decors/*.png
+!telechargement/Telemetrie-pilote.zip
