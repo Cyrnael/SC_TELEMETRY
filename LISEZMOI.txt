@@ -1,0 +1,40 @@
+TÉLÉMÉTRIE PILOTE 1.1.0
+
+Projet non officiel et indépendant, pour Star Citizen. Il n'est ni approuvé ni
+soutenu par Roberts Space Industries ou Cloud Imperium Games.
+
+CE QUE FAIT LE PROGRAMME
+Il lit la télémétrie officielle que Star Citizen fournit sur ce PC et l'affiche
+dans une fenêtre. Il est en lecture seule : il n'envoie aucune action au jeu et
+ne modifie aucun fichier du jeu.
+
+DÉMARRER
+1. Double-clique sur « Telemetrie pilote.exe ». Une fenêtre s'ouvre.
+2. Dans Star Citizen : Options > Comms, FOIP, VR & Head Tracking, tout en bas.
+   - Game Telemetry : Yes
+   - Game Telemetry Debug Info : Yes
+   - Game Telemetry Actions : No
+   - Local Services Access : Local Only
+3. Clique sur Game Telemetry Passphrase pour copier le code, puis colle-le dans
+   la fenêtre du programme. Ce n'est à faire qu'une fois.
+
+TES DONNÉES
+Tout reste sur ce PC. Le programme n'envoie rien sur Internet. Le code est
+enregistré chiffré par Windows dans %LocalAppData%\TelemetriePilote, avec un
+petit journal technique sans donnée de jeu. L'historique n'est pas conservé.
+
+DÉSINSTALLER
+Ferme la fenêtre et attends 5 minutes : le programme s'arrête tout seul. Supprime
+ensuite ce dossier et %LocalAppData%\TelemetriePilote.
+
+LIMITES
+Le jeu ne transmet pas la zone blessée du personnage, ni l'armure du vaisseau
+séparément de son état général.
+Le jeu peut changer ces données à chaque mise à jour. Une valeur que le jeu
+n'envoie pas n'est pas affichée. L'arrivée des missiles n'est pas chronométrée,
+car le jeu ne transmet ni leur distance ni leur vitesse.
+
+LICENCES
+Le format des données vient du Star Citizen SDK, sous les « Star Citizen
+Developer Terms and Licence » : voir le dossier licences. Usage gratuit et non
+commercial. Aide et questions : dans le projet Claude où ce programme a été fait.

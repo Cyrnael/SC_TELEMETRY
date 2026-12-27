@@ -1,0 +1,2 @@
+const{chromium}=require('playwright-core');(async()=>{const b=await chromium.launch({executablePath:'/usr/bin/google-chrome',args:['--no-sandbox']});const p=await b.newPage();await p.goto('file://'+require('path').resolve(__dirname,'../ecran/index.html'));
+const o=await p.evaluate(()=>{const r={};for(const k in __sim.SIT){const s=new __sim.SimSource(Date.now());s.set(k);r[k]=[];for(let i=0;i<700;i++){r[k].push(structuredClone(s.next()));s.clock+=50}}return r});require('fs').writeFileSync('frames.json',JSON.stringify(o));await b.close()})()

@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<title>Télémétrie pilote</title>
+<meta name="claude:search" content="Démo d'un second écran pour Star Citizen, avec des données simulées. Une grande image change selon le lieu et porte les valeurs utiles : environnement à pied, altimètre vertical près du sol, compte à rebours au centre pendant un saut quantique. Dessous, la quête suivie, les FPS du jeu et du serveur et le ping. Projet de fan non officiel.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 44'%3E%3Ccircle cx='22' cy='22' r='21' fill='%23f4c78e'/%3E%3Ccircle cx='22' cy='22' r='16' fill='%23071e22'/%3E%3Cpath d='M12 24l19-12-7 17-3.5-6z' fill='%23f6efdf'/%3E%3C/svg%3E">
+<style>
+@font-face{font-family:Saira;font-weight:400;font-display:swap;src:url(fonts/saira-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:Saira;font-weight:500;font-display:swap;src:url(fonts/saira-latin-500-normal.woff2) format('woff2')}
+@font-face{font-family:Saira;font-weight:600;font-display:swap;src:url(fonts/saira-latin-600-normal.woff2) format('woff2')}
+@font-face{font-family:"Saira Condensed";font-weight:600;font-display:swap;src:url(fonts/saira-condensed-latin-600-normal.woff2) format('woff2')}
+:root{color-scheme:dark;--ink:#f7f4ec;--dim:#c3d0d3;--a:#8fd6d0;--p:6 21 28;--ok:#8fe3c4;--mid:#f6c67f;--hot:#ff7d61;--n:"Saira Condensed",Saira,sans-serif;--pad:clamp(16px,2.6vw,44px)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#06151c;color:var(--ink);font:16px/1.4 Saira,system-ui,sans-serif;font-variant-numeric:tabular-nums;overflow-x:clip}
+body[data-pic=glace]{--a:#a5e1ff;--p:8 30 48}body[data-pic=planete]{--a:#ffc990;--p:38 20 13}
+#stage{position:relative;isolation:isolate;min-height:100vh;min-height:100dvh;display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:clamp(8px,1.6vh,18px);padding:clamp(10px,2vh,22px) var(--pad) clamp(12px,2.6vh,28px);overflow:hidden}
+#sky{position:absolute;inset:0;z-index:-2;background:#06151c center 42%/cover}#sky::after{content:"";position:absolute;inset:0;background:linear-gradient(rgb(var(--p)/.72),transparent 24%,transparent 52%,rgb(var(--p)/.78))}
+.glass{border-radius:20px;background:linear-gradient(155deg,#ffffff26,#ffffff08 38%,#0000 60%),rgb(var(--p)/var(--o,.74));box-shadow:inset 0 1px 0 #ffffff59,inset 1px 0 0 #ffffff1f,inset 0 -1px 0 #00000073,0 2px 3px #00000040,0 24px 44px -12px #000000a6}
+h1,h2,h3,p,dl,dd{margin:0}
+h2{font:500 clamp(16px,1.05vw,20px)/1.2 Saira,sans-serif;color:var(--dim)}h3{font:600 clamp(26px,2.5vw,40px)/1.05 var(--n);text-wrap:balance}
+header{display:flex;align-items:center;gap:8px 18px}header>svg{width:46px;height:46px;flex:none;filter:drop-shadow(0 6px 10px #0009)}
+#place{font:600 clamp(30px,4vw,60px)/1 var(--n);text-shadow:0 2px 18px #000a;margin-right:auto;text-wrap:balance}
+#link{padding:6px 14px;border-radius:99px;background:rgb(var(--p)/.8);font-size:15px;color:var(--dim)}#link.off{background:var(--hot);color:#2a0b04;font-weight:600}
+button{font:500 16px Saira,system-ui,sans-serif;min-height:44px;padding:0 16px;border:0;border-radius:12px;color:var(--ink);cursor:pointer;background:linear-gradient(#ffffff2e,#ffffff0f),rgb(var(--p)/.75);box-shadow:inset 0 1px 0 #ffffff66,0 5px 12px #0007}
+button:hover{background:linear-gradient(#ffffff45,#ffffff1f),rgb(var(--p)/.75)}button:active{transform:translateY(1px)}button[aria-pressed=true]{background:var(--a);color:#07171d}
+:focus-visible{outline:3px solid var(--a);outline-offset:3px}
+#bell{width:48px;height:48px;padding:0;display:grid;place-items:center;flex:none}#bell svg{width:24px}#bell[aria-pressed=true] .off{display:none}
+#clock{text-align:right;line-height:1.05;text-shadow:0 2px 14px #000b;flex:none}#clock b{font:600 clamp(38px,3.6vw,56px)/1 var(--n)}#clock small{display:block;font-size:15px}
+#scene{position:relative;display:grid;align-items:center;min-height:0}
+/* à pied */
+#vS{--r:.979}#vF{--r:.787}#vE{--r:.475;--h:100%}
+#foot{align-self:end;display:grid;gap:clamp(8px,1.8vh,20px);justify-items:center;height:100%;grid-template-rows:minmax(0,1fr) auto}
+#vit{display:flex;justify-content:center;gap:clamp(10px,5vw,96px);height:100%;width:100%}
+.v{display:grid;grid-template-rows:minmax(0,1fr) auto;justify-items:center;height:100%;max-height:560px;align-self:end;flex:0 1 auto}
+.o{position:relative;height:var(--h,80%);align-self:end;aspect-ratio:var(--r)}.o::before{content:"";position:absolute;left:-16%;right:-16%;bottom:-5%;height:16%;border-radius:50%;background:radial-gradient(closest-side,#000a,#0000)}
+.o img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:bottom}.o img+img{clip-path:inset(calc(100% - var(--k)*1%) -5% -5% -5%);transition:clip-path .8s}
+.v p{font:600 clamp(34px,4vw,60px)/1 var(--n);margin-top:10px;text-shadow:0 2px 16px #000c;white-space:nowrap}.v p span{font:500 clamp(16px,1.4vw,20px) Saira;margin-left:10px}
+.low p{color:var(--hot)}.mid p{color:var(--mid)}
+#env{display:flex;flex-wrap:wrap;justify-content:center;gap:4px clamp(18px,3.4vw,56px);padding:12px clamp(18px,2.6vw,36px)}#env div{text-align:center}
+#env dt{color:var(--dim);font-size:clamp(15px,.95vw,18px)}#env dd{font:600 clamp(22px,2vw,32px)/1.1 var(--n);white-space:nowrap}#env .bad dd{color:var(--hot)}
+/* cockpit */
+#fly{display:grid;grid-template-columns:minmax(170px,1fr) minmax(0,1.5fr) minmax(170px,1fr);gap:clamp(10px,2vw,36px);align-items:center;height:100%;perspective:1300px}
+#scene.alti #fly{grid-template-columns:minmax(150px,1fr) minmax(0,1.5fr) minmax(150px,1fr) clamp(190px,19vw,280px)}
+.side{display:grid;gap:clamp(10px,2vh,20px)}.side:first-child{transform:rotateY(16deg);transform-origin:left}#fuel{transform:rotateY(-16deg);transform-origin:right}
+.g{padding:clamp(10px,1.8vh,18px) 20px clamp(14px,2.4vh,24px);--c:var(--ok)}.g.mid{--c:var(--mid)}.g.low{--c:var(--hot)}
+.g b{display:block;font:600 clamp(36px,3.6vw,58px)/1 var(--n);margin:2px 0 clamp(8px,1.4vh,14px);color:var(--c)}
+.t{position:relative;height:18px;border-radius:9px;background:linear-gradient(#0009,#0003);box-shadow:inset 0 2px 5px #000b,0 1px 0 #ffffff2b}
+.t i{position:absolute;inset:3px auto 3px 3px;width:calc((100% - 6px)*var(--k)/100);border-radius:6px;background:linear-gradient(#ffffff8c,#fff0 45%,#0004),var(--c);transition:width .4s}
+.t u{position:absolute;top:-6px;bottom:-6px;width:12px;left:calc((100% - 12px)*var(--k)/100);border-radius:5px;background:linear-gradient(90deg,#b9c4c8,#fff 45%,#8d9a9f);box-shadow:0 3px 7px #000b;transition:left .4s}
+#hull{position:relative;height:100%;display:grid;place-items:center;container-type:size}
+#ship{position:relative;width:min(100cqw,100cqh*1.06);aspect-ratio:1.06}#ship img{position:absolute;inset:11% 14%;width:72%;height:78%;object-fit:contain;filter:drop-shadow(0 26px 22px #000a)}
+#ship svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}#ship path{fill:none;stroke-linecap:round}#ship text{font:600 25px var(--n);fill:var(--ink);text-anchor:middle;paint-order:stroke;stroke:rgb(var(--p)/.85);stroke-width:6px}
+#hull:has(#sys span) #ship{width:min(100cqw,(100cqh - 46px)*1.06);margin-bottom:46px}#sys{position:absolute;bottom:0;display:flex;flex-wrap:wrap;justify-content:center;gap:6px}#sys span{padding:5px 12px;border-radius:99px;background:var(--mid);color:#1f1204;font-weight:600;font-size:15px}#sys .hard{background:var(--hot)}
+#none{padding:16px 20px;max-width:36ch;text-align:center}
+#warp{position:absolute;inset:0;z-index:-1;overflow:hidden;background:radial-gradient(circle at 50% 46%,#1c7f92,#082833 38%,#030d13 78%)}
+#warp svg{position:absolute;left:50%;top:46%;width:2000px;height:2000px;margin:-1000px;opacity:0}
+#ring{position:relative;width:min(100cqw,100cqh);aspect-ratio:1;border-radius:50%;display:grid;place-content:center;text-align:center;background:radial-gradient(circle at 50% 28%,#1b5a68,#051a22 68%);box-shadow:inset 0 2px 2px #ffffff80,inset 0 -18px 40px #000a,0 30px 60px #000a}
+#ring svg{position:absolute;inset:3%;width:94%;height:94%}#dest{font-size:clamp(15px,4.6cqh,22px);justify-self:center;max-width:60cqmin;line-height:1.2}#eta{font:600 clamp(70px,36cqmin,190px)/.95 var(--n);text-shadow:0 .03em 0 #7fb9c4,0 .07em .12em #000b}#arr{font-size:clamp(15px,4.6cqh,22px)}
+#red{position:absolute;inset:0;z-index:-1;background:radial-gradient(circle at 50% 45%,#ff5236,#c01c08 45%,#5e0a02)}
+#misl{position:absolute;inset:0;z-index:3;display:grid;grid-template-rows:minmax(0,1fr) auto;justify-items:center;text-align:center;background:none}
+#misl img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 24px 18px #3009)}#misl b{white-space:nowrap;font:600 min(19cqw,30cqh)/.95 var(--n);text-shadow:0 .025em 0 #ffb7a6,0 .07em .12em #400b}
+#alt{height:100%;max-height:520px;padding:clamp(12px,2vh,20px) 20px;display:flex;flex-direction:column;--c:var(--a);grid-column:4;align-self:center}
+#alt.near{--c:var(--mid)}#alt.low{--c:var(--hot)}#alt.down{--c:var(--ok)}
+#altN{font:600 clamp(44px,4.6vw,72px)/1 var(--n);color:var(--c);white-space:nowrap}#altV{font-size:17px;min-height:24px}
+#tape{position:relative;flex:1;margin:14px 0 0 56px;border-radius:10px 10px 0 0;background:linear-gradient(90deg,#0009,#0002 40%,#0006);box-shadow:inset 0 3px 8px #000a,1px 0 0 #ffffff2b}
+#tape span{position:absolute;right:100%;margin-right:10px;transform:translateY(50%);color:var(--dim);font-size:15px;white-space:nowrap}
+#col{position:absolute;inset:auto 5px 0;border-radius:6px 6px 0 0;background:linear-gradient(90deg,#ffffff70,#fff0 35%,#0005),var(--c);opacity:.6}
+#mark{position:absolute;left:-7px;right:-7px;height:12px;margin-bottom:-6px;border-radius:6px;background:linear-gradient(#fff,#97a5aa);box-shadow:0 4px 9px #000c}
+#floor{height:22px;margin-left:49px;border-radius:5px 5px 12px 12px;background:linear-gradient(#fff5,#0004),repeating-linear-gradient(135deg,#a45f57 0 8px,#7d4149 8px 16px)}#alt.down #floor{background:linear-gradient(#fff7,#0003),var(--ok)}
+/* quête et fluidité */
+#band{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:clamp(12px,2vw,32px);perspective:1600px}#band>div{padding:clamp(12px,2vh,22px) clamp(18px,2vw,30px)}#band>div:first-child{transform:rotateY(4deg);transform-origin:left}#band>div:last-child{transform:rotateY(-6deg);transform-origin:right}
+#obj{font-size:clamp(17px,1.1vw,21px);margin:4px 0 10px}#steps{display:flex;gap:6px;margin-bottom:6px}#steps i{flex:1;height:12px;border-radius:6px;background:#0007;box-shadow:inset 0 2px 4px #000a,0 1px 0 #ffffff2b}#steps .ok,#steps .now{background:linear-gradient(#ffffff80,#fff0 50%,#0003),var(--ok);box-shadow:0 2px 5px #0008}#steps .now{background:linear-gradient(#ffffff80,#fff0 50%,#0003),var(--mid)}#info{color:var(--dim);font-size:clamp(15px,.95vw,18px)}
+#nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:8px}#nums b{display:block;font:600 clamp(38px,3.8vw,60px)/1 var(--n)}#nums span{color:var(--dim);font-size:clamp(15px,.95vw,18px)}#note{color:var(--dim);margin-top:8px;font-size:15px}
+#setup{align-self:center;justify-self:center;max-width:720px;padding:clamp(20px,4vh,40px) clamp(20px,3vw,44px)}#setup h2{font:600 clamp(30px,3.6vw,46px)/1.05 var(--n);color:var(--ink);margin-bottom:8px}#setup ol{margin:14px 0 18px;padding-left:24px}#setup li{margin-bottom:7px}
+#form{display:flex;flex-wrap:wrap;gap:10px;align-items:end}#form label{display:grid;gap:4px;flex:1 1 260px;color:var(--dim)}#form input{font:500 16px Saira,sans-serif;min-height:48px;padding:0 14px;border:1px solid #ffffff40;border-radius:12px;background:#0007;color:var(--ink)}#form button{background:linear-gradient(#ffffff80,#fff0 60%),var(--a);color:#07171d;font-weight:600;min-height:48px}#err{color:var(--hot);width:100%}#setup small{display:block;margin-top:18px;font-size:14px;color:var(--dim)}
+#demo{display:flex;flex-wrap:wrap;gap:10px 26px;padding:22px var(--pad) 28px;background:#06151c}#demo h2,#demo p{width:100%}#demo p{color:var(--dim);font-size:15px;max-width:90ch}#demo div{display:flex;flex-wrap:wrap;gap:8px;align-items:center}#demo span{color:var(--dim)}
+[hidden]{display:none!important}
+@media(max-width:1000px){#clock small{display:none}#scene.alti #fly{grid-template-columns:minmax(0,1fr) minmax(0,1fr) 190px}#scene.alti #hull{display:none}#scene.alti #hull:has(#ring:not([hidden]),#misl:not([hidden])){display:grid;grid-column:1/3;grid-row:1}#scene.alti #hull:has(#ring:not([hidden]),#misl:not([hidden]))~.side{display:none}#alt{grid-column:3}}
+@media(max-width:760px){#stage{overflow:visible;overflow:clip}header{flex-wrap:wrap}#place{order:5;width:100%}header>svg{margin-right:auto}#vit{height:auto;gap:10px}.v{height:auto;grid-template-rows:150px auto;flex:1}.v p{font-size:34px;text-align:center}.v p span{display:block;margin:0}#band{grid-template-columns:minmax(0,1fr)}#band>div,.side:first-child,#fuel{transform:none!important}
+#fly,#scene.alti #fly{grid-template-columns:repeat(2,minmax(0,1fr));height:auto}#hull,#scene.alti #hull{display:grid;grid-column:1/-1;grid-row:1;height:320px}#alt{grid-column:1/-1;height:320px;grid-row:3}.g{padding:12px 14px 18px}.g b{font-size:38px}}
+@media(prefers-reduced-motion:no-preference){#red{animation:m 1s ease-in-out infinite}@keyframes m{50%{opacity:.45}}#warp svg{animation:w 2.4s linear infinite;will-change:transform,opacity}#warp svg+svg{animation-delay:-1.2s}@keyframes w{0%{transform:scale(.25);opacity:0}30%{opacity:.9}100%{transform:scale(2.2);opacity:0}}}
+@media(prefers-reduced-motion:reduce){#warp svg{opacity:.7}}
+</style></head><body>
+<div id="stage"><div id="sky"></div><div id="warp" hidden></div><div id="red" hidden></div>
+<header><svg viewBox="0 0 44 44" role="img" aria-label="Télémétrie pilote, projet non officiel"><title>Télémétrie pilote. Projet non officiel et indépendant, ni approuvé ni soutenu par Roberts Space Industries ou Cloud Imperium Games.</title><circle cx="22" cy="22" r="21" fill="#f4c78e"/><circle cx="22" cy="22" r="16" fill="#071e22"/><path d="M6.6 26.500a16 16 0 0 0 30.800 0Q22 19 6.600 26.500z" fill="#ff7a5c"/><path d="M12 24l19-12-7 17-3.500-6z" fill="#f6efdf"/><path d="M31 12l-10.500 11L24 29z" fill="#8fd6d0"/></svg><h1 id="place"></h1><span id="link" role="status"></span><button id="bell" aria-pressed="false" aria-label="Alertes sonores" title="Alertes sonores"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 17V11a6 6 0 0 1 12 0v6l1.500 2h-15zM10 21.500h4"/><path class="off" d="M3 3l18 18"/></svg></button><div id="clock"><b></b><small></small></div></header>
+<section id="setup" class="glass" hidden><h2 id="sT"></h2><p id="sP"></p><ol id="sL"><li>Dans Star Citizen, ouvre <b>Options</b>, puis <b>Comms, FOIP, VR &amp; Head Tracking</b>, et descends tout en bas.</li><li>Mets <b>Game Telemetry</b> sur <b>Yes</b>.</li><li>Mets <b>Game Telemetry Debug Info</b> sur <b>Yes</b>, pour les FPS et le ping.</li><li>Laisse <b>Game Telemetry Actions</b> sur <b>No</b> et <b>Local Services Access</b> sur <b>Local Only</b>.</li><li>Clique sur <b>Game Telemetry Passphrase</b> pour copier le code, puis colle-le ici.</li></ol>
+<form id="form"><label>Code copié dans le jeu<input id="code" type="password" autocomplete="off" spellcheck="false" maxlength="140"></label><button>Connecter</button><p id="err" role="alert" hidden></p></form><small>Projet non officiel et indépendant. Il n'est ni approuvé ni soutenu par Roberts Space Industries ou Cloud Imperium Games. Les valeurs du jeu restent sur ce PC.</small></section>
+<main id="scene"><div id="foot" hidden><div id="vit"><div class="v" id="vS"><div class="o"><img src="img/sante-vide.webp" alt=""><img src="img/sante.webp" alt=""></div><p><b></b><span>Santé</span></p></div><div class="v" id="vF"><div class="o"><img src="img/faim-vide.webp" alt=""><img src="img/faim.webp" alt=""></div><p><b></b><span>Nourriture</span></p></div><div class="v" id="vE"><div class="o"><img src="img/eau-vide.webp" alt=""><img src="img/eau.webp" alt=""></div><p><b></b><span>Eau</span></p></div></div><dl id="env" class="glass"></dl></div>
+<div id="fly" hidden><div class="side"><div class="g glass" id="gH"><h2>État du vaisseau</h2><b></b><div class="t"><i></i><u></u></div></div><div class="g glass" id="gB"><h2>Boucliers</h2><b></b><div class="t"><i></i><u></u></div></div></div>
+<div id="hull"><div id="ship"><svg viewBox="-265 -250 530 500" role="img" aria-label="Boucliers par côté"><g id="arcs"></g></svg><img src="img/vaisseau.webp" alt=""><svg viewBox="-265 -250 530 500" aria-hidden="true"><g id="arcT"></g></svg></div><p id="none" class="glass" hidden>Le jeu ne transmet ni l'état ni les boucliers de ce véhicule.</p><div id="sys"></div>
+<div id="ring" hidden><svg viewBox="0 0 370 370" aria-hidden="true"><circle cx="185" cy="185" r="174" fill="none" stroke="#0008" stroke-width="16"/><circle id="arc" cx="185" cy="185" r="174" pathLength="100" fill="none" stroke="#f6c67f" stroke-width="16" stroke-dasharray="0 100" transform="rotate(-90 185 185)"/></svg><div id="dest"></div><div id="eta"></div><div id="arr"></div></div>
+<div id="misl" hidden role="alert"><img src="img/missile.webp" alt=""><b>Alerte missile</b></div></div>
+<div class="side" id="fuel"><div class="g glass" id="gC"><h2>Carburant</h2><b></b><div class="t"><i></i><u></u></div></div><div class="g glass" id="gQ"><h2>Carburant quantique</h2><b></b><div class="t"><i></i><u></u></div></div></div>
+<div id="alt" class="glass" hidden role="img" aria-label="Altimètre vertical"><div id="altN"></div><div id="altV"></div><div id="tape"><div id="ticks"></div><div id="col"></div><div id="mark"></div></div><div id="floor"></div></div></div>
+</main>
+<section id="band"><div class="glass"><h2>Quête suivie</h2><h3 id="title"></h3><p id="obj"></p><div id="steps"></div><div id="info"></div></div>
+<div class="glass"><h2>Fluidité</h2><div id="nums"><div><b></b><span>FPS à l'écran</span></div><div><b></b><span>FPS du serveur</span></div><div><b></b><span>ms de ping</span></div></div><p id="note" hidden>Active « Game Telemetry Debug Info » dans le jeu pour recevoir ces valeurs.</p></div></section></div>
+<nav id="demo" aria-label="Tester la démo"><h2>Tester la démo</h2><div id="bFoot"><span>À pied</span></div><div id="bFly"><span>En vol</span></div><div><button id="cut" aria-pressed="false">Couper le flux</button></div><p>L'heure est celle de ton PC. Toutes les autres valeurs, les lieux et les quêtes sont simulés, au format sc.game.telemetry.v1 publié pour Star Citizen Alpha 5.0.0. Projet non officiel et indépendant, ni approuvé ni soutenu par Roberts Space Industries ou Cloud Imperium Games.</p></nav>
+<script>
+{
+const $=i=>document.getElementById(i),nf=(v,d=0)=>v.toLocaleString('fr-FR',{maximumFractionDigits:d,minimumFractionDigits:d}).replace('-','−');
+const put=(e,t)=>{if(e.textContent!==t)e.textContent=t};
+
+/* ---------- Source simulée : à remplacer par la source « jeu », même format de trame ---------- */
+const SIT={
+ lune:{n:'Avant-poste',loc:["Lune d'Ambre",'Avant-poste Kestrel'],p:.9,g:.8,ext:22,air:true},
+ glace:{n:'Planète glacée',loc:['Boréa','Glacier nord'],p:.6,g:1.1,ext:-74,air:false},
+ eva:{n:'Sortie EVA',loc:['Boréa','Épave dérivante'],p:0,g:0,ext:-118,air:false},
+ decollage:{n:'Décollage',fly:1,loc:["Lune d'Ambre","Ciel d'Ambre"],air:.6,sp:140},
+ atterrissage:{n:'Atterrissage',fly:1,loc:["Lune d'Ambre",'Avant-poste Kestrel'],air:.9,sp:40},
+ croisiere:{n:'Croisière',fly:1,loc:["Lune d'Ambre","Orbite d'Ambre"],air:0,sp:820},
+ combat:{n:'Combat',fly:1,loc:['Boréa','Ceinture de Boréa'],air:0,sp:230},
+ quantum:{n:'Saut quantique',fly:1,loc:['Espace interplanétaire'],air:0,sp:300}};
+const QUEST=[['Livraison de matériel médical','Logistique Démo',18500,["Récupérer les caisses à l'avant-poste",'Transporter 6 caisses vers Boréa','Déposer 4/6 caisses au Glacier nord']],
+ ['Nettoyer la ceinture','Sécurité Démo',12000,['Rejoindre la ceinture de Boréa','Éliminer 3/5 pilleurs','Récupérer la boîte noire']],
+ ["Fouiller l'épave",'Archives Démo',23000,["Trouver l'épave dérivante",'Récupérer 2/4 modules de données','Rapporter les modules à la Station Cobalt']]];
+const id=s=>s.normalize('NFD').replace(/[^a-z]/gi,'').toLowerCase();
+class SimSource{
+ constructor(clock){this.seq=0;this.key='lune';this.t=0;this.ev=[];this.uec=112400;this.hull=1;this.clock=clock;this.q=0;this.qs=QUEST.map((_,i)=>({done:i?0:1,q0:clock-6e5}));this.rev=1;this.sent=0;this.next_=null;this.hun=82;this.thi=74;this.h2=.95;this.qf=.95;this.deb=null}
+ set(k){const a=!!SIT[this.key].fly,b=!!SIT[k].fly;if(a!==b)this.event(b?'ENTER_SEAT':'LEAVE_SEAT');this.key=k;this.t=0;if(k==='lune'){this.hull=1;this.h2=.95;this.qf=.95}this.advance()}
+ advance(){const Q=this.qs[this.q];if(Q.done===3)return;Q.done++;this.rev++;if(Q.done===3)this.uec+=QUEST[this.q][2];if(Q.done===3)this.next_=this.clock+8000}
+ event(n){this.ev.push({type:'GAME_EVENT_TYPE_ACTOR_'+n})}
+ start(cb){this.id=setInterval(()=>{this.clock=Date.now();cb(this.next(.05))},50)}
+ stop(){clearInterval(this.id)}
+ next(dt=.05){
+  const s=SIT[this.key],c=this.key==='combat',T=this.t+=dt;
+  if(this.next_&&this.clock>=this.next_){const Q=this.qs[this.q];if(Q.done===3){Q.done=0;Q.q0=this.clock}this.q=(this.q+1)%3;this.rev++;this.next_=null}
+  this.hun-=dt*.0105;this.thi-=dt*.0125;if(this.hun<20)this.hun=90;if(this.thi<20)this.thi=90;if(s.fly)this.h2=Math.max(.05,this.h2-dt*.00022);if(this.key==='quantum'&&T>=4&&T<95)this.qf=Math.max(0,this.qf-dt*.0009);
+  if(!this.deb||this.clock-this.debAt>=1000){this.debAt=this.clock;const w=Math.sin(this.clock/40000);this.deb={fps:88+w*6,frame_time_ms:11,main_thread_ms:8,render_thread_ms:7,network:{ping_ms:46+w*9,packet_loss_percent:0,bits_per_second_in:900000,bits_per_second_out:90000},server:{fps:21+w*8,min_frame_time_ms:28,max_frame_time_ms:80,hitch_count:0},universe_time_unix_ms:Math.round(this.clock),shard_id:'demo_060',shard_name:'Shard démo 060'}}
+  const Q=QUEST[this.q],QS=this.qs[this.q],send=this.sent!==this.rev;this.sent=this.rev;
+  if(c)this.hull=Math.max(.68,this.hull-dt*.03);const sf=c?[.5+.35*Math.sin(T/3),.92,Math.max(.12,.8-T*.04),.7]:[1,1,1,1];
+  const up=this.key==='decollage',dn=this.key==='atterrissage',ra=up?(T<2?0:Math.min(9000,1.6*(T-2)**2.4)):dn?Math.max(0,T<28?620*(1-T/28)**2.1:0):0,on0=up?T<2:dn&&T>=28,vs=(ra-(this.ra??ra))/dt;this.ra=ra;
+  const f={header:{sequence:++this.seq,game_time_unix_ms:Math.round(this.clock)},...(this.ev.length&&{events:{events:this.ev.splice(0)}}),
+   actor:{vitals:{health:{current:this.key==='eva'?64:100,max:100},oxygen:{current:98,max:100},hunger:{current:this.hun,max:100},thirst:{current:this.thi,max:100},body_temperature:{current:37,max:45},heart_rate:80,gravity:s.g??1,pressure:s.p??1,intoxication_level:0},
+    state:{locomotion:'ACTOR_LOCOMOTION_STATE_'+(s.fly?'SEATED':this.key==='eva'?'EVA':'ON_FOOT'),...(s.fly&&{crew_role:'ACTOR_CREW_ROLE_PILOT',seat_name:'Siège pilote',operator_mode:'ACTOR_OPERATOR_MODE_'+(c?'COMBAT':this.key==='quantum'?'QUANTUM_NAVIGATION':'FLIGHT')}),uec_balance:this.uec,crime_stat:0,player_name:'Pilote_Demo',
+     location:{hierarchy:['Système de démonstration',...s.loc].map(n=>({id:id(n),display_name:n})),armistice_zone:false},
+     tracked_contract:{revision:this.rev,...(send&&{details:{contract_id:id(Q[0]),title:Q[0],giver_name:Q[1],...(QS.done<3&&{current_objective:{text:Q[3][QS.done]}}),objectives_completed:QS.done,objectives_total:3,ends_at_unix_ms:Math.round(QS.q0+95*60000)}})}},
+    environment:{external_temperature:s.ext??(s.air?14:-150),ambient_radiation_rate:this.key==='eva'?2.4:0,breathable_atmosphere:s.fly?true:s.air}},
+   game:{state:'GAME_STATE_IN_GAME',menu_open:false,game_mode:'SC_Default',debug:this.deb}};
+  if(s.fly){const q=this.key==='quantum',go=q&&T>=4&&T<95,al=q&&T<4,left=95-T;
+   f.vehicle={state:{name:'Vaisseau de démonstration',class_name:'DEMO_Ship',manufacturer:'Démo',type:'VEHICLE_TYPE_SPACESHIP',lights_enabled:true,health:this.hull,
+    shields:{level:sf.reduce((a,b)=>a+b)/4,faces:sf},annunciators:{...(c&&{thr:'ANNUNCIATOR_STATE_MINOR_ON'}),misl:'ANNUNCIATOR_STATE_'+(c&&T%12>2&&T%12<9?'MAJOR_FLASHING':'NOMINAL')},
+    flight:{state:{is_landed:on0,gear:'VEHICLE_COMPONENT_DEPLOYMENT_STATE_'+(dn||up&&T<6?'DEPLOYED':'RETRACTED')},instruments:{speed:s.sp,hydrogen_fuel:this.h2,quantum_fuel:this.qf,atmospheric_density:s.air,heading:120,...((up||dn)&&{altitude:ra+640}),radar_altitude:ra,vertical_speed_indicator:vs}},
+    quantum_travel:{state:'QUANTUM_TRAVEL_STATE_'+(al?'ALIGNING':go?'TRAVELING':q&&T<101?'COOLDOWN':'IDLE'),spool_ratio:al?T/4:0,calibration_ratio:al?T/4:0,...((al||go)&&{destination:{id:'stationcobalt',display_name:'Station Cobalt'}}),...(go&&{eta_seconds:left,remaining_distance_m:left*4e8})}}}}
+  return f}}
+
+/* ---------- Réception : aucune valeur n'est estimée ---------- */
+let last,lastAt=0,lastSeq=-1,quest=null,total=null;
+const on=f=>{ // reçoit chaque trame, quelle que soit la source
+ if(f.header.sequence===lastSeq)return;lastSeq=f.header.sequence;last=f;lastAt=Date.now();
+ f.header.game_time_unix_ms=Number(f.header.game_time_unix_ms);const c=f.actor?.state?.tracked_contract;if(c?.details?.ends_at_unix_ms!=null)c.details.ends_at_unix_ms=Number(c.details.ends_at_unix_ms);if(!c)quest=null;else if(c.details)quest=c.details; // le jeu n'envoie les détails qu'à chaque changement
+ const q=f.vehicle?.state?.quantum_travel;if(q?.state!=='QUANTUM_TRAVEL_STATE_TRAVELING')total=null;else if(total==null&&q.remaining_distance_m!=null)total=q.remaining_distance_m;
+ if(missile(f)!==alarm)render()}; // alerte affichée sans attendre
+
+/* ---------- Programme Windows : la page est servie par le programme, qui lit le jeu ---------- */
+const LIVE=location.protocol==='http:';let etat='connexion';
+const STEPS={sans_code:['Relie Star Citizen','À faire une seule fois.'],code_refuse:['Code refusé','Le jeu a refusé ce code. Copie-le à nouveau dans les options, puis colle-le ici.'],jeu_absent:['Star Citizen ne répond pas','Lance le jeu et vérifie que Game Telemetry est sur Yes. La connexion se fera toute seule.'],connexion:['Connexion au jeu…',''],arrete:['Programme arrêté','Ferme cette fenêtre, puis relance Télémétrie pilote.'],attente:['Connecté au jeu',"L'écran s'affichera quand ton personnage sera en jeu."]};
+const setup=live=>{const inGame=live&&!!last?.actor,k=etat==='connecte'?(inGame||last?.actor&&!live?'':'attente'):etat,ask=k==='sans_code'||k==='code_refuse';
+ $('setup').hidden=!k;$('scene').hidden=$('band').hidden=!!k;if(k){put($('place'),'Télémétrie pilote');sky('orbite')}$('sL').hidden=$('form').hidden=!ask;if(k){put($('sT'),STEPS[k][0]);put($('sP'),STEPS[k][1])}
+ $('link').className=etat==='connecte'&&live?'':'off';$('link').hidden=etat==='connecte'&&live&&!k;put($('link'),etat!=='connecte'?'Non connecté':live?'Connecté au jeu':'Flux interrompu, dernières valeurs figées')};
+const post=(u,b)=>fetch(u,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(b||{})});
+const connectLive=()=>{$('demo').hidden=true;
+ const es=new EventSource('flux');es.addEventListener('etat',e=>{etat=e.data;if(etat!=='connecte'){last=null;lastAt=0}render()});es.addEventListener('trame',e=>on(JSON.parse(e.data)));es.addEventListener('recharger',()=>location.reload());es.onerror=()=>{etat='arrete';last=null;lastAt=0;render()};
+ $('form').onsubmit=async e=>{e.preventDefault();const c=$('code').value.trim();$('err').hidden=true;if(!c)return $('code').focus();const r=await post('code',{Code:c}).catch(()=>null);if(r?.ok){$('code').value='';render()}else{put($('err'),"Ce code n'est pas valable. Copie-le à nouveau dans le jeu.");$('err').hidden=false}};};
+
+/* ---------- Affichage ---------- */
+const mmss=x=>{x=Math.max(0,Math.ceil(x));return Math.floor(x/60)+':'+String(x%60).padStart(2,'0')},hm=t=>new Date(t).toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'});
+const dur=ms=>{const m=Math.floor(ms/60000);return m<60?m+' min':Math.floor(m/60)+' h '+String(m%60).padStart(2,'0')};
+const rays=()=>'<svg viewBox="-1000 -1000 2000 2000" aria-hidden="true">'+Array.from({length:90},()=>{const a=Math.random()*6.283,r=190+Math.random()*700,l=40+Math.random()*150,c=['#8fd6d0','#f6efdf','#f4c78e'][Math.random()*3|0];return`<path d="M${(Math.cos(a)*r).toFixed()} ${(Math.sin(a)*r).toFixed()}L${(Math.cos(a)*(r+l)).toFixed()} ${(Math.sin(a)*(r+l)).toFixed()}" stroke="${c}" stroke-width="${(1+Math.random()*3).toFixed(1)}" stroke-linecap="round"/>`}).join('')+'</svg>';
+let bell=false,rang=false,ac,range=0,img,warp=false;
+const ding=()=>{if(!bell||!ac)return;[0,.22,.44].forEach((d,i)=>{const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+d;o.frequency.value=[660,880,1100][i];g.gain.setValueAtTime(.18,t);g.gain.exponentialRampToValueAtTime(.001,t+.35);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+.36)})};
+const siren=()=>{if(!bell||!ac)return;[0,.18,.36].forEach(d=>{const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+d;o.type='square';o.frequency.value=980;g.gain.setValueAtTime(.12,t);g.gain.setValueAtTime(0,t+.1);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+.11)})};
+let alarm=false,sirenAt=0;
+const missile=f=>/_(MINOR|MAJOR)_/.test(f?.vehicle?.state?.annunciators?.misl||''); // voyant « incoming missile » du vaisseau
+const sky=p=>{if(p!==img){img=p;document.body.dataset.pic=p;$('sky').style.backgroundImage=`url(img/${p}.webp)`}};
+const lvl=x=>x<=.25?'low':x<=.5?'mid':'';
+const gauge=(id,x,base)=>{const e=$(id);e.hidden=x==null;if(x==null)return;x=Math.min(1,Math.max(0,x));e.className=base+' '+lvl(x);put(e.querySelector('b'),nf(Math.floor(x*100+1e-4))+' %');return x};
+// objets 3D : la partie pleine monte entre le bas et le haut utile de l'image
+const TOP={vS:[0,100],vF:[0,81],vE:[1,82]};
+const vital=(id,g)=>{const x=gauge(id,g&&g.max>0?g.current/g.max:null,'v');if(x!=null){const[a,b]=TOP[id];$(id).style.setProperty('--k',(a+(b-a)*x).toFixed(1))}};
+const bar=(id,x)=>{x=gauge(id,x,'g glass');if(x!=null)$(id).style.setProperty('--k',(x*100).toFixed(1))};
+// boucliers : ordre du jeu = avant, arrière, gauche, droite ; 1 face (bulle), 2 (avant, arrière) ou 4
+const RX=236,RY=212,pt=d=>{const t=d*Math.PI/180;return(RX*Math.sin(t)).toFixed(1)+' '+(-RY*Math.cos(t)).toFixed(1)};
+const FACES={1:[[-179.9,179.9]],2:[[-84,84],[96,264]],4:[[-40,40],[140,220],[-130,-50],[50,130]]};let faceK='';
+const shields=f=>{const k=(f||[]).map(x=>Math.floor(x*100+1e-4)).join();if(k===faceK)return;faceK=k;const A=FACES[f?.length]||[];
+ $('arcs').innerHTML=A.map(([a,b],i)=>{const d=`M${pt(a)}A${RX} ${RY} 0 ${b-a>180?1:0} 1 ${pt(b)}`,x=f[i]*100,c={low:'var(--hot)',mid:'var(--mid)'}[lvl(f[i])]||'var(--a)';return`<path d="${d}" stroke="#0009" stroke-width="17"/><path d="${d}" stroke="#ffffff30" stroke-width="13"/>`+(x>0?`<path d="${d}" pathLength="100" stroke="${c}" stroke-width="13" stroke-dasharray="${x} 200" stroke-dashoffset="${(x-100)/2}"/><path d="${d}" pathLength="100" stroke="#ffffff8c" stroke-width="3" transform="translate(0 -3)" stroke-dasharray="${x} 200" stroke-dashoffset="${(x-100)/2}"/>`:'')}).join('');
+ $('arcT').innerHTML=A.length>1?A.map(([a,b],i)=>{const t=(a+b)/2*Math.PI/180;return`<text x="${(RX*Math.sin(t)).toFixed()}" y="${(-RY*Math.cos(t)+9).toFixed()}">${Math.floor(f[i]*100+1e-4)} %</text>`}).join(''):''};
+const SYS={pwr:'Énergie',wpn:'Armes',thr:'Propulseurs',shld:'Boucliers',cool:'Refroidissement',qdrv:'Moteur quantique',radr:'Radar'};let sysK='';
+const systems=n=>{const L=Object.keys(SYS).map(k=>[k,/_(MINOR|MAJOR)_/.exec(n?.[k]||'')?.[1]]).filter(x=>x[1]),k=L.join();if(k===sysK)return;sysK=k;$('sys').innerHTML=L.map(([k,l])=>`<span class="${l==='MAJOR'?'hard':''}">${SYS[k]} : ${l==='MAJOR'?'problème grave':'problème léger'}</span>`).join('')};
+const render=()=>{
+ const D0=new Date(),ck=$('clock').children;put(ck[0],hm(D0));put(ck[1],D0.toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'}));
+ const live=Date.now()-lastAt<(LIVE?2500:1000);if(LIVE)setup(live);else{$('link').className=live?'':'off';put($('link'),live?'Données simulées':'Flux interrompu, dernières valeurs figées')}
+ const ms=!!live&&missile(last);if(ms!==alarm){alarm=ms;$('misl').hidden=$('red').hidden=!ms;sirenAt=0}if(ms&&Date.now()-sirenAt>1000){sirenAt=Date.now();siren()}
+ if(!last||!live)return;
+ const f=last,a=f.actor,v=f.vehicle?.state,q=v?.quantum_travel,go=q?.state==='QUANTUM_TRAVEL_STATE_TRAVELING',fl=v?.flight,ai=fl?.instruments,gd=!!fl?.state?.is_landed,sa=!go&&!!ai&&v.type!=='VEHICLE_TYPE_GROUND'&&(gd||ai.altitude!=null&&ai.radar_altitude<20000);
+ // image selon le lieu
+ const e=a?.environment,vi=a?.vitals,ground=v?sa:a?.state?.locomotion==='ACTOR_LOCOMOTION_STATE_ON_FOOT',pic=ground?(e?.external_temperature<0?'glace':'planete'):v||!a?'orbite':'eva';
+ sky(pic);
+ put($('place'),q?.state==='QUANTUM_TRAVEL_STATE_ALIGNING'?`Alignement ${nf((q.calibration_ratio||0)*100)} %`:a?.state?.location?.hierarchy?.at(-1)?.display_name||'Télémétrie pilote');
+ // à pied et en EVA : nourriture, eau, santé et environnement
+ $('foot').hidden=!!v||!vi;$('fly').hidden=!v;
+ if(!v&&vi){vital('vS',vi.health);vital('vF',vi.hunger);vital('vE',vi.thirst)}
+ const ev=!v&&e&&vi?[['Température',nf(e.external_temperature)+' °C'],['Air',e.breathable_atmosphere?'Respirable':'Irrespirable',!e.breathable_atmosphere],['Pression',nf(vi.pressure,2)+' atm'],['Gravité',nf(vi.gravity,2)+' G'],['Radiation',nf(e.ambient_radiation_rate,1)]]:[],E=$('env');
+ E.hidden=!ev.length;if(ev.length&&!E.children.length)E.innerHTML='<div><dt></dt><dd></dd></div>'.repeat(5);ev.forEach((x,i)=>{const c=E.children[i];put(c.children[0],x[0]);put(c.children[1],x[1]);c.className=x[2]?'bad':''});
+ // cockpit : ce que le véhicule ne transmet pas reste masqué
+ if(v){bar('gH',v.health);bar('gB',v.shields?.level);bar('gC',ai?.hydrogen_fuel);bar('gQ',ai?.quantum_fuel);shields(v.shields?.faces);systems(go||ms?null:v.annunciators);
+  const no=v.health==null&&!v.shields;$('none').hidden=go||ms||!no;$('ship').hidden=go||ms||no;$('ring').hidden=!go}
+ // saut quantique
+ if(go!==warp){warp=go;$('warp').hidden=!go;$('stage').style.setProperty('--o',go?.94:.74);$('warp').innerHTML=go?rays()+rays():''}
+ const eta=q?.eta_seconds;
+ if(go){put($('dest'),q.destination?.display_name||'Saut en cours');put($('eta'),eta==null?'…':mmss(eta));put($('arr'),eta==null?'':'Arrivée à '+hm(Date.now()+eta*1000));$('arc').setAttribute('stroke-dasharray',(total&&q.remaining_distance_m!=null?100*(1-q.remaining_distance_m/total):0).toFixed(1)+' 100');if(eta<=15&&!rang){rang=true;ding()}}else rang=false;
+ const tt=ms?'MISSILE':go&&eta!=null?mmss(eta)+' avant arrivée':'Télémétrie pilote';if(document.title!==tt)document.title=tt;
+ // altimètre
+ $('alt').hidden=!sa;$('scene').className=sa?'alti':'';
+ if(sa){const h=gd?0:Math.max(0,ai.radar_altitude),R=[50,200,1000,5000,20000];while(range>0&&h<R[range-1]*.85)range--;while(range<4&&h>R[range]*.97)range++;const m=R[range],y=Math.min(100,h/m*100)+'%',vz=ai.vertical_speed_indicator||0;
+  $('alt').className='glass '+(gd?'down':h<=20?'low':h<=100?'near':'');put($('altN'),gd?'Posé':nf(h,h<20?1:0)+' m');put($('altV'),gd?'Contact au sol':Math.abs(vz)<.3?'Stable':(vz<0?'Descend':'Monte')+' de '+nf(Math.abs(vz),Math.abs(vz)<10?1:0)+' m/s');
+  if($('ticks').dataset.m!=m){$('ticks').dataset.m=m;$('ticks').innerHTML=[0,.2,.4,.6,.8,1].map(k=>`<span style="bottom:${k*100}%">${k?nf(m*k):'Sol'}</span>`).join('')}
+  $('mark').style.bottom=y;$('col').style.height=y}
+ // quête suivie
+ const Q=quest,n=Q?.objectives_total||0,d=Q?.objectives_completed||0,sk=d+'/'+n;put($('title'),Q?Q.title:'Aucune quête suivie');put($('obj'),Q?Q.current_objective?.text||'Aucun objectif actif':'');
+ if($('steps').dataset.k!==sk){$('steps').dataset.k=sk;$('steps').innerHTML=n<=20?Array.from({length:n},(_,i)=>`<i class="${i<d?'ok':i===d?'now':''}"></i>`).join(''):''}
+ put($('info'),Q?`${d} ${d>1?'objectifs remplis':'objectif rempli'} sur ${n}`+(Q.ends_at_unix_ms?`, il reste ${dur(Math.max(0,Q.ends_at_unix_ms-f.header.game_time_unix_ms))}`:''):'');
+ // fluidité
+ const g=f.game?.debug,N=$('nums').children;[g?.fps,g?.server?.fps,g?.network?.ping_ms].forEach((x,i)=>put(N[i].firstChild,x==null?'–':nf(x)));$('note').hidden=!!g};
+
+const src=new SimSource(Date.now());let cut=false;
+const mark=()=>document.querySelectorAll('[data-s]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.s===src.key));
+for(const[k,s]of Object.entries(SIT)){const b=document.createElement('button');b.dataset.s=k;b.id='s-'+k;b.textContent=s.n;b.onclick=()=>{src.set(k);mark();scrollTo({top:0})};$(s.fly?'bFly':'bFoot').append(b)}
+$('bell').onclick=()=>{bell=!bell;$('bell').setAttribute('aria-pressed',bell);if(bell){ac||=new AudioContext();ac.resume();ding()}};
+$('cut').onclick=()=>{cut=!cut;cut?src.stop():src.start(on);$('cut').setAttribute('aria-pressed',cut);put($('cut'),cut?'Rétablir le flux':'Couper le flux')};
+if(LIVE)connectLive();else{mark();on(src.next());src.start(on)}
+const loop=()=>{render();setTimeout(loop,$('alt').hidden?250:50)};loop();
+self.__sim={SimSource,SIT};
+}
+</script></body></html>

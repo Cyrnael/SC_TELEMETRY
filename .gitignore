@@ -1,0 +1,9 @@
+*.exe
+*.zip
+code.bin
+journal.txt
+/frames.json
+/scn
+node_modules/
+__pycache__/
+outils/decors/*.png
