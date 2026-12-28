@@ -29,7 +29,7 @@ import (
 	"telemetriepilote/telemetry"
 )
 
-const version = "1.2.4"
+const version = "1.3.0"
 
 //go:embed all:ecran
 var embedded embed.FS
@@ -363,7 +363,7 @@ func main() {
 			}
 		}
 		log.Println(err)
-		alert("Le port " + webAddr + " est déjà utilisé par un autre programme.")
+		alert(message("Le port "+webAddr+" est déjà utilisé par un autre programme.", "Port "+webAddr+" is already used by another program."))
 		return
 	}
 	h := &hub{clients: map[chan string]bool{}, state: "connexion", wake: make(chan struct{}, 1), pass: loadPass(), left: time.Now()}
