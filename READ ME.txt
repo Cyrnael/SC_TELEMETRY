@@ -1,0 +1,50 @@
+TÉLÉMÉTRIE PILOTE 1.3.0
+
+Version française : voir LISEZMOI.txt
+
+Unofficial, independent project for Star Citizen. It is neither approved nor
+endorsed by Roberts Space Industries or Cloud Imperium Games.
+
+WHAT IT DOES
+It reads the official telemetry that Star Citizen provides on this PC and shows
+it in a window. It is read-only: it sends no action to the game and changes no
+game file.
+
+GETTING STARTED
+1. Double-click "Telemetrie pilote.exe". A window opens.
+2. In Star Citizen: Options > Comms, FOIP, VR & Head Tracking, at the very bottom.
+   - Game Telemetry: Yes
+   - Game Telemetry Debug Info: Yes
+   - Game Telemetry Actions: No
+   - Local Services Access: Local Only
+3. Click Game Telemetry Passphrase to copy the code, then paste it into the
+   program window. You only need to do this once.
+
+LANGUAGE AND SOUND
+The Settings button, at the top right, lets you choose French or English and turn
+the sound on or off. Contract and place names come from the game and stay in the
+game's language.
+The "missile alert" voice is a female Windows voice in the chosen language, with no
+Internet. If an orange button asks for it, click it once. If Windows has no female
+voice in that language, three beeps replace it.
+
+YOUR DATA
+Everything stays on this PC. The program sends nothing over the Internet. The code
+is stored encrypted by Windows in %LocalAppData%\TelemetriePilote, with a small
+technical log that holds no game data. No history is kept.
+
+UNINSTALLING
+Close the window and wait 5 minutes: the program stops on its own. Then delete this
+folder and %LocalAppData%\TelemetriePilote.
+
+LIMITS
+The game does not provide which part of the character is injured, or the ship's
+armor separately from its overall condition.
+The game may change this data with any update. A value the game does not send is not
+shown. Missile arrival is not timed, because the game provides neither their
+distance nor their speed.
+
+LICENCES
+The data format comes from the Star Citizen SDK, under the "Star Citizen Developer
+Terms and Licence": see the licences folder. Free, non-commercial use. Help and
+questions: https://github.com/Cyrnael/SC_TELEMETRY/issues

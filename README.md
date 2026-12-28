@@ -1,16 +1,16 @@
 # Télémétrie pilote
 
+**Français** · [English](README.en.md)
+
 ![Télémétrie pilote, un second écran pour Star Citizen, à pied et en cockpit](docs/banniere.jpg)
 
 Ta quête, ta santé, tes boucliers, ton carburant et le temps restant avant l'arrivée, en grand sur un second écran. Le programme lit la télémétrie officielle que Star Citizen fournit sur ton PC et l'affiche dans une fenêtre.
 
 [![Télécharger pour Windows, gratuit](docs/telecharger.svg)](https://github.com/Cyrnael/SC_TELEMETRY/raw/main/telechargement/Telemetrie-pilote.zip)
 
-**[Télécharger Télémétrie pilote 1.2.4 pour Windows](https://github.com/Cyrnael/SC_TELEMETRY/raw/main/telechargement/Telemetrie-pilote.zip)**
+**[Télécharger Télémétrie pilote 1.3.0 pour Windows](https://github.com/Cyrnael/SC_TELEMETRY/raw/main/telechargement/Telemetrie-pilote.zip)**
 
 **Projet non officiel et indépendant. Il n'est ni approuvé ni soutenu par Roberts Space Industries ou Cloud Imperium Games.**
-
-*In English: a free, unofficial second-screen display for Star Citizen on Windows, using the game's official local telemetry. The interface is in French.*
 
 ## En images
 
@@ -38,7 +38,13 @@ Le calibrage et la charge du moteur, puis le compte à rebours jusqu'à l'arriv�
 | À pied | Oxygène bas | Alerte missile |
 |---|---|---|
 | ![À pied : quête, situation, santé, nourriture, eau et oxygène](docs/a-pied.jpg) | ![Sortie dans l'espace avec une alerte d'oxygène bas](docs/eva.jpg) | ![Alerte missile en plein écran](docs/missile.jpg) |
-| Santé, nourriture, eau, oxygène, radiation et températures. | L'alerte s'affiche dès que l'oxygène devient bas. | En plein écran, avec une voix française. |
+| Santé, nourriture, eau, oxygène, radiation et températures. | L'alerte s'affiche dès que l'oxygène devient bas. | En plein écran, avec une voix. |
+
+### En français ou en anglais
+
+![Le panneau Paramètres : choix de la langue, voix et sons](docs/reglages.jpg)
+
+Le bouton en haut à droite ouvre les paramètres : la langue de l'écran et de la voix, et le son. Les noms de quêtes et de lieux viennent du jeu et restent dans sa langue.
 
 ## Installer
 
@@ -84,7 +90,7 @@ Le don est libre et va à Cyrnael, pour développer et entretenir ce programme. 
 - Alertes : missile, avec une voix, et train d'atterrissage sorti en vol.
 - Toujours : FPS à l'écran, FPS du serveur, ping et heure du PC.
 
-Une valeur que le jeu ne transmet pas n'est pas affichée. Le vaisseau en points est une création originale, la même pour tous les vaisseaux : seul le nom affiché vient du jeu. La voix est la voix française installée dans Windows, sans Internet. Sans cette voix, trois bips la remplacent.
+Une valeur que le jeu ne transmet pas n'est pas affichée. Le vaisseau en points est une création originale, la même pour tous les vaisseaux : seul le nom affiché vient du jeu. La voix est celle installée dans Windows pour la langue choisie, sans Internet. Sans voix de femme dans cette langue, trois bips la remplacent.
 
 </details>
 
@@ -96,7 +102,7 @@ Avec Go 1.26 ou plus récent :
 GOOS=windows GOARCH=amd64 go build -trimpath -ldflags "-s -w -H windowsgui" -o "Telemetrie pilote.exe" .
 ```
 
-L'écran se trouve dans `ecran/`. Il est intégré au programme, mais un dossier `ecran` placé à côté de l'exe est utilisé en priorité : pour changer l'affichage, il suffit de remplacer ce dossier. Ouvrir `ecran/index.html` dans un navigateur lance la démo avec des données simulées.
+L'écran se trouve dans `ecran/`. Il est intégré au programme, mais un dossier `ecran` placé à côté de l'exe est utilisé en priorité : pour changer l'affichage, il suffit de remplacer ce dossier. Ouvrir `ecran/index.html` dans un navigateur lance la démo avec des données simulées. Les textes sont écrits en français dans cette page, et la liste `EN` au début du script en donne la traduction anglaise.
 
 ## Dossiers
 
@@ -108,7 +114,7 @@ L'écran se trouve dans `ecran/`. Il est intégré au programme, mais un dossier
 | `outils/trames.js` | Enregistre les trames simulées `frames.json` lues par le faux serveur |
 | `outils/decors/` | Scripts Blender qui calculent les images |
 | `telechargement/` | Programme prêt à installer |
-| `docs/` | Images de cette page |
+| `docs/` | Images de cette page, en anglais dans `docs/en/` |
 | `licences/` | Licences des composants |
 
 ## Licences

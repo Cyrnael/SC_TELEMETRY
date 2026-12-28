@@ -5,6 +5,7 @@ import (
 	"os"
 	"os/exec"
 	"path/filepath"
+	"strings"
 	"unsafe"
 
 	"golang.org/x/sys/windows"
@@ -57,8 +58,17 @@ func openWindow(url string) {
 	op, _ := windows.UTF16PtrFromString("open")
 	if err := windows.ShellExecute(0, op, u, nil, nil, windows.SW_SHOWNORMAL); err != nil {
 		log.Println("fenêtre :", err)
-		alert("Ouvre cette adresse dans ton navigateur : " + url)
+		alert(message("Ouvre cette adresse dans ton navigateur : "+url, "Open this address in your browser: "+url))
 	}
+}
+
+// Ces messages s'affichent sans la page, donc sans son réglage de langue : ils suivent la langue de Windows.
+func message(fr, en string) string {
+	l, err := windows.GetUserPreferredUILanguages(windows.MUI_LANGUAGE_NAME)
+	if err != nil || len(l) == 0 || strings.HasPrefix(strings.ToLower(l[0]), "fr") {
+		return fr
+	}
+	return en
 }
 
 func alert(s string) {
