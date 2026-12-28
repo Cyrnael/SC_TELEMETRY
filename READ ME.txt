@@ -20,10 +20,6 @@ GETTING STARTED
 3. Click Game Telemetry Passphrase to copy the code, then paste it into the
    program window. You only need to do this once.
 
-IF YOU HAD "TÉLÉMÉTRIE PILOTE"
-It is the same program with a new name. SecondVisor picks up your game code and
-settings the first time you open it. You can then delete the old folder.
-
 LANGUAGE AND SOUND
 The Settings button, at the top right, lets you choose French or English and turn
 the sound on or off. Contract and place names come from the game and stay in the

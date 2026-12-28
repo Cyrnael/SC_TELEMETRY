@@ -10,8 +10,6 @@ Your contract, health, shields, fuel and time to arrival, in large type on a sec
 
 **[Download SecondVisor 1.3.1 for Windows](https://github.com/Cyrnael/SC_TELEMETRY/raw/main/telechargement/SecondVisor.zip)**
 
-The program was called "Télémétrie pilote" up to version 1.3.0. SecondVisor picks up your game code and settings the first time you open it.
-
 **Unofficial, independent project. It is neither approved nor endorsed by Roberts Space Industries or Cloud Imperium Games.**
 
 ## Screenshots

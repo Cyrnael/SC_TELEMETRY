@@ -20,10 +20,6 @@ DÉMARRER
 3. Clique sur Game Telemetry Passphrase pour copier le code, puis colle-le dans
    la fenêtre du programme. Ce n'est à faire qu'une fois.
 
-SI TU AVAIS « TÉLÉMÉTRIE PILOTE »
-C'est le même programme, avec un nouveau nom. SecondVisor reprend ton code du jeu
-et tes réglages au premier lancement. Tu peux ensuite supprimer l'ancien dossier.
-
 LANGUE ET SON
 Le bouton Paramètres, en haut à droite, permet de choisir français ou anglais et de
 couper ou remettre le son. Les noms de quêtes et de lieux viennent du jeu et restent
