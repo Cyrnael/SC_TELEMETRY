@@ -6,9 +6,9 @@
 
 Your contract, health, shields, fuel and time to arrival, in large type on a second screen. The program reads the official telemetry that Star Citizen provides on your PC and shows it in a window.
 
-[![Download for Windows, free](docs/en/telecharger.svg)](https://github.com/Cyrnael/SC_TELEMETRY/raw/main/telechargement/SecondVisor.zip)
+[![Download for Windows, free](docs/en/telecharger.svg)](https://github.com/Cyrnael/SC_TELEMETRY_SecondVisor/raw/main/telechargement/SecondVisor.zip)
 
-**[Download SecondVisor 1.3.2 for Windows](https://github.com/Cyrnael/SC_TELEMETRY/raw/main/telechargement/SecondVisor.zip)**
+**[Download SecondVisor 1.3.2 for Windows](https://github.com/Cyrnael/SC_TELEMETRY_SecondVisor/raw/main/telechargement/SecondVisor.zip)**
 
 **Unofficial, independent project. It is neither approved nor endorsed by Roberts Space Industries or Cloud Imperium Games.**
 
@@ -48,7 +48,7 @@ The button at the top right opens the settings: the language of the display and 
 
 ## Install
 
-1. [Download the program](https://github.com/Cyrnael/SC_TELEMETRY/raw/main/telechargement/SecondVisor.zip), right-click the file, then choose **Extract All**.
+1. [Download the program](https://github.com/Cyrnael/SC_TELEMETRY_SecondVisor/raw/main/telechargement/SecondVisor.zip), right-click the file, then choose **Extract All**.
 2. Open the folder and double-click **SecondVisor.exe**. It is not signed, so Windows may show a warning the first time.
 3. In Star Citizen, open **Options > Comms, FOIP, VR & Head Tracking**, at the very bottom, and set:
 
@@ -61,7 +61,7 @@ The button at the top right opens the settings: the language of the display and 
 
 4. Click **Game Telemetry Passphrase** to copy the code, then paste it into the program window. You only need to do this once.
 
-Details, including sound and uninstalling, are in [READ ME.txt](READ%20ME.txt). A question or a problem? [Post it here](https://github.com/Cyrnael/SC_TELEMETRY/issues).
+Details, including sound and uninstalling, are in [READ ME.txt](READ%20ME.txt). A question or a problem? [Post it here](https://github.com/Cyrnael/SC_TELEMETRY_SecondVisor/issues).
 
 ## Your data and the game
 

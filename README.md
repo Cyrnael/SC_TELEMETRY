@@ -6,9 +6,9 @@
 
 Ta quête, ta santé, tes boucliers, ton carburant et le temps restant avant l'arrivée, en grand sur un second écran. Le programme lit la télémétrie officielle que Star Citizen fournit sur ton PC et l'affiche dans une fenêtre.
 
-[![Télécharger pour Windows, gratuit](docs/telecharger.svg)](https://github.com/Cyrnael/SC_TELEMETRY/raw/main/telechargement/SecondVisor.zip)
+[![Télécharger pour Windows, gratuit](docs/telecharger.svg)](https://github.com/Cyrnael/SC_TELEMETRY_SecondVisor/raw/main/telechargement/SecondVisor.zip)
 
-**[Télécharger SecondVisor 1.3.2 pour Windows](https://github.com/Cyrnael/SC_TELEMETRY/raw/main/telechargement/SecondVisor.zip)**
+**[Télécharger SecondVisor 1.3.2 pour Windows](https://github.com/Cyrnael/SC_TELEMETRY_SecondVisor/raw/main/telechargement/SecondVisor.zip)**
 
 **Projet non officiel et indépendant. Il n'est ni approuvé ni soutenu par Roberts Space Industries ou Cloud Imperium Games.**
 
@@ -48,7 +48,7 @@ Le bouton en haut à droite ouvre les paramètres : la langue de l'écran et de 
 
 ## Installer
 
-1. [Télécharge le programme](https://github.com/Cyrnael/SC_TELEMETRY/raw/main/telechargement/SecondVisor.zip), fais un clic droit sur le fichier, puis **Extraire tout**.
+1. [Télécharge le programme](https://github.com/Cyrnael/SC_TELEMETRY_SecondVisor/raw/main/telechargement/SecondVisor.zip), fais un clic droit sur le fichier, puis **Extraire tout**.
 2. Ouvre le dossier et double-clique sur **SecondVisor.exe**. Il n'est pas signé, donc Windows peut afficher un avertissement au premier lancement.
 3. Dans Star Citizen, ouvre **Options > Comms, FOIP, VR & Head Tracking**, tout en bas, et règle :
 
@@ -61,7 +61,7 @@ Le bouton en haut à droite ouvre les paramètres : la langue de l'écran et de 
 
 4. Clique sur **Game Telemetry Passphrase** pour copier le code, puis colle-le dans la fenêtre du programme. Ce n'est à faire qu'une fois.
 
-Le détail, avec le son et la désinstallation, est dans [LISEZMOI.txt](LISEZMOI.txt). Une question ou un problème ? [Écris-le ici](https://github.com/Cyrnael/SC_TELEMETRY/issues).
+Le détail, avec le son et la désinstallation, est dans [LISEZMOI.txt](LISEZMOI.txt). Une question ou un problème ? [Écris-le ici](https://github.com/Cyrnael/SC_TELEMETRY_SecondVisor/issues).
 
 ## Tes données et le jeu
 
