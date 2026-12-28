@@ -8,7 +8,7 @@ Your contract, health, shields, fuel and time to arrival, in large type on a sec
 
 [![Download for Windows, free](docs/en/telecharger.svg)](https://github.com/Cyrnael/SC_TELEMETRY/raw/main/telechargement/SecondVisor.zip)
 
-**[Download SecondVisor 1.3.1 for Windows](https://github.com/Cyrnael/SC_TELEMETRY/raw/main/telechargement/SecondVisor.zip)**
+**[Download SecondVisor 1.3.2 for Windows](https://github.com/Cyrnael/SC_TELEMETRY/raw/main/telechargement/SecondVisor.zip)**
 
 **Unofficial, independent project. It is neither approved nor endorsed by Roberts Space Industries or Cloud Imperium Games.**
 
@@ -104,6 +104,13 @@ GOOS=windows GOARCH=amd64 go build -trimpath -ldflags "-s -w -H windowsgui" -o "
 
 The display lives in `ecran/`. It is embedded in the program, but an `ecran` folder placed next to the exe takes priority: to change the display, just replace that folder. Opening `ecran/index.html` in a browser starts the demo with simulated data. The text is written in French in that page, and the `EN` list at the start of the script holds the English translation.
 
+The exe icon comes from `icone_windows_amd64.syso`, which Go adds automatically. To rebuild it from the logo:
+
+```sh
+node outils/logo/icone.js
+go run github.com/akavel/rsrc@v0.10.2 -ico outils/logo/secondvisor.ico -arch amd64 -o icone_windows_amd64.syso
+```
+
 ## Folders
 
 | Folder | Contents |
@@ -113,6 +120,7 @@ The display lives in `ecran/`. It is embedded in the program, but an `ecran` fol
 | `fauxjeu/` | Fake game server for testing (test code: `Bon-Code_42`) |
 | `outils/trames.js` | Records the simulated frames `frames.json` read by the fake server |
 | `outils/decors/` | Blender scripts that render the images |
+| `outils/logo/` | SVG logo and Windows icon (drawn by `icone.js`) |
 | `telechargement/` | Program ready to install |
 | `docs/en/` | Images on this page |
 | `licences/` | Component licences |

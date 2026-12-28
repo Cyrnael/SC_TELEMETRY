@@ -8,7 +8,7 @@ Ta quête, ta santé, tes boucliers, ton carburant et le temps restant avant l'a
 
 [![Télécharger pour Windows, gratuit](docs/telecharger.svg)](https://github.com/Cyrnael/SC_TELEMETRY/raw/main/telechargement/SecondVisor.zip)
 
-**[Télécharger SecondVisor 1.3.1 pour Windows](https://github.com/Cyrnael/SC_TELEMETRY/raw/main/telechargement/SecondVisor.zip)**
+**[Télécharger SecondVisor 1.3.2 pour Windows](https://github.com/Cyrnael/SC_TELEMETRY/raw/main/telechargement/SecondVisor.zip)**
 
 **Projet non officiel et indépendant. Il n'est ni approuvé ni soutenu par Roberts Space Industries ou Cloud Imperium Games.**
 
@@ -104,6 +104,13 @@ GOOS=windows GOARCH=amd64 go build -trimpath -ldflags "-s -w -H windowsgui" -o "
 
 L'écran se trouve dans `ecran/`. Il est intégré au programme, mais un dossier `ecran` placé à côté de l'exe est utilisé en priorité : pour changer l'affichage, il suffit de remplacer ce dossier. Ouvrir `ecran/index.html` dans un navigateur lance la démo avec des données simulées. Les textes sont écrits en français dans cette page, et la liste `EN` au début du script en donne la traduction anglaise.
 
+L'icône de l'exe vient de `icone_windows_amd64.syso`, que Go ajoute tout seul. Pour la refaire à partir du logo :
+
+```sh
+node outils/logo/icone.js
+go run github.com/akavel/rsrc@v0.10.2 -ico outils/logo/secondvisor.ico -arch amd64 -o icone_windows_amd64.syso
+```
+
 ## Dossiers
 
 | Dossier | Contenu |
@@ -113,6 +120,7 @@ L'écran se trouve dans `ecran/`. Il est intégré au programme, mais un dossier
 | `fauxjeu/` | Faux serveur de jeu pour les tests (code de test : `Bon-Code_42`) |
 | `outils/trames.js` | Enregistre les trames simulées `frames.json` lues par le faux serveur |
 | `outils/decors/` | Scripts Blender qui calculent les images |
+| `outils/logo/` | Logo en SVG et icône Windows (`icone.js` la dessine) |
 | `telechargement/` | Programme prêt à installer |
 | `docs/` | Images de cette page, en anglais dans `docs/en/` |
 | `licences/` | Licences des composants |
