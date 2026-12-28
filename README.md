@@ -10,8 +10,6 @@ Ta quête, ta santé, tes boucliers, ton carburant et le temps restant avant l'a
 
 **[Télécharger SecondVisor 1.3.1 pour Windows](https://github.com/Cyrnael/SC_TELEMETRY/raw/main/telechargement/SecondVisor.zip)**
 
-Le programme s'appelait « Télémétrie pilote » jusqu'à la version 1.3.0. SecondVisor reprend ton code du jeu et tes réglages au premier lancement.
-
 **Projet non officiel et indépendant. Il n'est ni approuvé ni soutenu par Roberts Space Industries ou Cloud Imperium Games.**
 
 ## En images
