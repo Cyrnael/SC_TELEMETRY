@@ -1,19 +1,79 @@
-# SC_TELEMETRY
+# Télémétrie pilote
 
-Télémétrie pilote : un second écran pour Star Citizen, à pied et en cockpit. Le programme Windows lit la télémétrie officielle que le jeu fournit sur le PC et l'affiche dans une fenêtre.
+![Télémétrie pilote, un second écran pour Star Citizen, à pied et en cockpit](docs/banniere.jpg)
+
+Ta quête, ta santé, tes boucliers, ton carburant et le temps restant avant l'arrivée, en grand sur un second écran. Le programme lit la télémétrie officielle que Star Citizen fournit sur ton PC et l'affiche dans une fenêtre.
+
+[![Télécharger pour Windows, gratuit](docs/telecharger.svg)](https://github.com/Cyrnael/SC_TELEMETRY/raw/main/telechargement/Telemetrie-pilote.zip)
+
+**[Télécharger Télémétrie pilote 1.2.4 pour Windows](https://github.com/Cyrnael/SC_TELEMETRY/raw/main/telechargement/Telemetrie-pilote.zip)**
 
 **Projet non officiel et indépendant. Il n'est ni approuvé ni soutenu par Roberts Space Industries ou Cloud Imperium Games.**
 
-## Télécharger
+*In English: a free, unofficial second-screen display for Star Citizen on Windows, using the game's official local telemetry. The interface is in French.*
 
-### [Télécharger Télémétrie pilote 1.2.4 pour Windows](https://github.com/Cyrnael/SC_TELEMETRY/raw/main/telechargement/Telemetrie-pilote.zip)
+## En images
 
-1. Fais un clic droit sur le fichier téléchargé, puis **Extraire tout**.
-2. Ouvre le dossier et double-clique sur **Telemetrie pilote.exe**. Le réglage à faire dans le jeu s'affiche à l'écran.
+Ces images viennent de la démo intégrée : les valeurs, les lieux et les quêtes sont simulés.
 
-Le programme n'est pas signé, donc Windows peut afficher un avertissement au premier lancement.
+### En cockpit
 
-## Ce qu'il affiche
+![En vol : quête, boucliers par côté, armes et carburants](docs/en-vol.jpg)
+
+Les boucliers de chaque côté, les armes prêtes, les leurres, les deux carburants et les systèmes en panne.
+
+| Atterrissage | Prêt à décoller |
+|---|---|
+| ![Atterrissage : hauteur au-dessus du sol, train et VTOL](docs/atterrissage.jpg) | ![Vaisseau posé : liste des points à vérifier avant le décollage](docs/pret-a-decoller.jpg) |
+| La hauteur au-dessus du sol, la vitesse de descente, le train et le VTOL. | Une fois posé, tout ce qu'il faut vérifier avant de repartir. |
+
+### Saut quantique
+
+![Saut quantique : calibrage, charge, puis compte à rebours jusqu'à l'arrivée](docs/saut-quantique.gif)
+
+Le calibrage et la charge du moteur, puis le compte à rebours jusqu'à l'arrivée.
+
+### À pied et en alerte
+
+| À pied | Oxygène bas | Alerte missile |
+|---|---|---|
+| ![À pied : quête, situation, santé, nourriture, eau et oxygène](docs/a-pied.jpg) | ![Sortie dans l'espace avec une alerte d'oxygène bas](docs/eva.jpg) | ![Alerte missile en plein écran](docs/missile.jpg) |
+| Santé, nourriture, eau, oxygène, radiation et températures. | L'alerte s'affiche dès que l'oxygène devient bas. | En plein écran, avec une voix française. |
+
+## Installer
+
+1. [Télécharge le programme](https://github.com/Cyrnael/SC_TELEMETRY/raw/main/telechargement/Telemetrie-pilote.zip), fais un clic droit sur le fichier, puis **Extraire tout**.
+2. Ouvre le dossier et double-clique sur **Telemetrie pilote.exe**. Il n'est pas signé, donc Windows peut afficher un avertissement au premier lancement.
+3. Dans Star Citizen, ouvre **Options > Comms, FOIP, VR & Head Tracking**, tout en bas, et règle :
+
+| Option du jeu | Valeur |
+|---|---|
+| Game Telemetry | Yes |
+| Game Telemetry Debug Info | Yes |
+| Game Telemetry Actions | No |
+| Local Services Access | Local Only |
+
+4. Clique sur **Game Telemetry Passphrase** pour copier le code, puis colle-le dans la fenêtre du programme. Ce n'est à faire qu'une fois.
+
+Le détail, avec le son et la désinstallation, est dans [LISEZMOI.txt](LISEZMOI.txt). Une question ou un problème ? [Écris-le ici](https://github.com/Cyrnael/SC_TELEMETRY/issues).
+
+## Tes données et le jeu
+
+- **Lecture seule :** aucune action n'est envoyée au jeu et aucun fichier du jeu n'est modifié.
+- **Tout reste sur ton PC :** le programme n'envoie rien sur Internet. Le code d'accès du jeu est chiffré par Windows dans `%LocalAppData%\TelemetriePilote`. Ne le partage jamais, y compris ici.
+- **Usage :** gratuit et non commercial.
+- **Limites :** une valeur que le jeu ne transmet pas n'est pas affichée. Le jeu ne donne ni la zone blessée du personnage, ni l'armure du vaisseau séparément de son état général.
+
+## Soutenir le projet
+
+Le programme est gratuit. Si tu l'aimes, tu peux m'offrir un café avec PayPal :
+
+[![Offrez-moi un café](docs/cafe.svg)](https://paypal.me/cyrnael)
+
+Le don est libre et va à Cyrnael, pour développer et entretenir ce programme. Il ne donne aucun avantage. Roberts Space Industries ne collecte pas ces dons et ne les approuve pas.
+
+<details>
+<summary><b>Tout ce que le programme affiche</b></summary>
 
 - Quête suivie : titre, donneur, objectif en cours, sa progression et l'heure de fin.
 - À pied : situation (juridiction, zone d'armistice, CrimeStat, argent), santé, nourriture, eau, oxygène, radiation, intoxication, températures et air respirable, avec une alerte si l'oxygène est bas.
@@ -26,13 +86,7 @@ Le programme n'est pas signé, donc Windows peut afficher un avertissement au pr
 
 Une valeur que le jeu ne transmet pas n'est pas affichée. Le vaisseau en points est une création originale, la même pour tous les vaisseaux : seul le nom affiché vient du jeu. La voix est la voix française installée dans Windows, sans Internet. Sans cette voix, trois bips la remplacent.
 
-## Règles suivies
-
-- Lecture seule : aucune action n'est envoyée au jeu et aucun fichier du jeu n'est modifié.
-- Tout reste sur le PC. Le code d'accès du jeu est chiffré par Windows dans `%LocalAppData%\TelemetriePilote`. Il ne doit jamais être déposé ici.
-- Usage gratuit et non commercial.
-
-L'installation dans le jeu est expliquée dans [LISEZMOI.txt](LISEZMOI.txt).
+</details>
 
 ## Construire le programme
 
@@ -54,6 +108,7 @@ L'écran se trouve dans `ecran/`. Il est intégré au programme, mais un dossier
 | `outils/trames.js` | Enregistre les trames simulées `frames.json` lues par le faux serveur |
 | `outils/decors/` | Scripts Blender qui calculent les images |
 | `telechargement/` | Programme prêt à installer |
+| `docs/` | Images de cette page |
 | `licences/` | Licences des composants |
 
 ## Licences
