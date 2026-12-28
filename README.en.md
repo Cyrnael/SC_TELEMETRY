@@ -1,14 +1,16 @@
-# Télémétrie pilote
+# SecondVisor
 
 [Français](README.md) · **English**
 
-![Télémétrie pilote, a second screen for Star Citizen, on foot and in the cockpit](docs/en/banniere.jpg)
+![SecondVisor, a second screen for Star Citizen, on foot and in the cockpit](docs/en/banniere.jpg)
 
 Your contract, health, shields, fuel and time to arrival, in large type on a second screen. The program reads the official telemetry that Star Citizen provides on your PC and shows it in a window.
 
-[![Download for Windows, free](docs/en/telecharger.svg)](https://github.com/Cyrnael/SC_TELEMETRY/raw/main/telechargement/Telemetrie-pilote.zip)
+[![Download for Windows, free](docs/en/telecharger.svg)](https://github.com/Cyrnael/SC_TELEMETRY/raw/main/telechargement/SecondVisor.zip)
 
-**[Download Télémétrie pilote 1.3.0 for Windows](https://github.com/Cyrnael/SC_TELEMETRY/raw/main/telechargement/Telemetrie-pilote.zip)**
+**[Download SecondVisor 1.3.1 for Windows](https://github.com/Cyrnael/SC_TELEMETRY/raw/main/telechargement/SecondVisor.zip)**
+
+The program was called "Télémétrie pilote" up to version 1.3.0. SecondVisor picks up your game code and settings the first time you open it.
 
 **Unofficial, independent project. It is neither approved nor endorsed by Roberts Space Industries or Cloud Imperium Games.**
 
@@ -48,8 +50,8 @@ The button at the top right opens the settings: the language of the display and 
 
 ## Install
 
-1. [Download the program](https://github.com/Cyrnael/SC_TELEMETRY/raw/main/telechargement/Telemetrie-pilote.zip), right-click the file, then choose **Extract All**.
-2. Open the folder and double-click **Telemetrie pilote.exe**. It is not signed, so Windows may show a warning the first time.
+1. [Download the program](https://github.com/Cyrnael/SC_TELEMETRY/raw/main/telechargement/SecondVisor.zip), right-click the file, then choose **Extract All**.
+2. Open the folder and double-click **SecondVisor.exe**. It is not signed, so Windows may show a warning the first time.
 3. In Star Citizen, open **Options > Comms, FOIP, VR & Head Tracking**, at the very bottom, and set:
 
 | Game option | Value |
@@ -66,7 +68,7 @@ Details, including sound and uninstalling, are in [READ ME.txt](READ%20ME.txt). 
 ## Your data and the game
 
 - **Read-only:** no action is sent to the game and no game file is changed.
-- **Everything stays on your PC:** the program sends nothing over the Internet. The game's access code is encrypted by Windows in `%LocalAppData%\TelemetriePilote`. Never share it, including here.
+- **Everything stays on your PC:** the program sends nothing over the Internet. The game's access code is encrypted by Windows in `%LocalAppData%\SecondVisor`. Never share it, including here.
 - **Use:** free and non-commercial.
 - **Limits:** a value the game does not provide is not shown. The game provides neither the injured part of the character nor the ship's armor separately from its overall condition.
 
@@ -99,7 +101,7 @@ A value the game does not provide is not shown. The ship made of dots is an orig
 With Go 1.26 or later:
 
 ```sh
-GOOS=windows GOARCH=amd64 go build -trimpath -ldflags "-s -w -H windowsgui" -o "Telemetrie pilote.exe" .
+GOOS=windows GOARCH=amd64 go build -trimpath -ldflags "-s -w -H windowsgui" -o "SecondVisor.exe" .
 ```
 
 The display lives in `ecran/`. It is embedded in the program, but an `ecran` folder placed next to the exe takes priority: to change the display, just replace that folder. Opening `ecran/index.html` in a browser starts the demo with simulated data. The text is written in French in that page, and the `EN` list at the start of the script holds the English translation.

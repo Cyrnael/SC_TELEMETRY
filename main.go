@@ -1,4 +1,4 @@
-// Télémétrie pilote : lit la télémétrie officielle de Star Citizen sur ce PC et l'affiche dans une fenêtre.
+// SecondVisor : lit la télémétrie officielle de Star Citizen sur ce PC et l'affiche dans une fenêtre.
 // Lecture seule : le programme n'appelle que TelemetryStream et n'envoie jamais d'action au jeu.
 package main
 
@@ -26,17 +26,17 @@ import (
 	"google.golang.org/grpc/status"
 	"google.golang.org/protobuf/encoding/protojson"
 
-	"telemetriepilote/telemetry"
+	"secondvisor/telemetry"
 )
 
-const version = "1.3.0"
+const version = "1.3.1"
 
 //go:embed all:ecran
 var embedded embed.FS
 
 var (
-	gameAddr = env("TP_JEU", "127.0.0.1:2942")
-	webAddr  = env("TP_ECRAN", "127.0.0.1:47811")
+	gameAddr = env("SV_JEU", "127.0.0.1:2942")
+	webAddr  = env("SV_ECRAN", "127.0.0.1:47811")
 )
 
 func env(k, d string) string {
@@ -247,7 +247,7 @@ func (h *hub) watch(file string) { // recharge l'écran quand il est mis à jour
 func (h *hub) routes(screen fs.FS) http.Handler {
 	m := http.NewServeMux()
 	m.Handle("GET /", http.FileServerFS(screen))
-	m.HandleFunc("GET /version", func(w http.ResponseWriter, r *http.Request) { fmt.Fprint(w, "telemetrie-pilote "+version) })
+	m.HandleFunc("GET /version", func(w http.ResponseWriter, r *http.Request) { fmt.Fprint(w, "secondvisor "+version) })
 	m.HandleFunc("GET /flux", func(w http.ResponseWriter, r *http.Request) {
 		w.Header().Set("Content-Type", "text/event-stream")
 		rc := http.NewResponseController(w)
@@ -304,16 +304,65 @@ func (h *hub) routes(screen fs.FS) http.Handler {
 }
 
 func dataDir() string {
-	d := os.Getenv("TP_DONNEES")
+	d := os.Getenv("SV_DONNEES")
 	if d == "" {
 		c, err := os.UserCacheDir() // %LocalAppData%
 		if err != nil {
 			c = os.TempDir()
 		}
-		d = filepath.Join(c, "TelemetriePilote")
+		d = filepath.Join(c, "SecondVisor")
 	}
 	os.MkdirAll(d, 0o700)
 	return d
+}
+
+// Le programme s'appelait « Télémétrie pilote » jusqu'à la version 1.3.0 : on reprend le code du jeu enregistré
+// sous l'ancien nom, puis on retire l'ancien dossier.
+func migrate() {
+	c, err := os.UserCacheDir()
+	if err != nil || os.Getenv("SV_DONNEES") != "" {
+		return
+	}
+	old := filepath.Join(c, "TelemetriePilote")
+	if _, err := os.Stat(old); err != nil {
+		return
+	}
+	if _, err := os.Stat(passFile()); errors.Is(err, fs.ErrNotExist) {
+		if err := os.Rename(filepath.Join(old, "code.bin"), passFile()); err != nil && !errors.Is(err, fs.ErrNotExist) {
+			log.Println("ancien code non repris :", err)
+			return
+		}
+	}
+	os.Remove(filepath.Join(old, "code.bin"))
+	os.Remove(filepath.Join(old, "journal.txt"))
+	os.Remove(old) // sans effet s'il contient autre chose
+}
+
+// running donne le nom et la version du programme qui occupe déjà l'adresse, s'il répond.
+func running(url string) string {
+	c := http.Client{Timeout: 2 * time.Second}
+	r, err := c.Get(url + "version")
+	if err != nil {
+		return ""
+	}
+	defer r.Body.Close()
+	b, _ := io.ReadAll(io.LimitReader(r.Body, 100))
+	return string(b)
+}
+
+// replaceOld arrête une version encore ouverte sous l'ancien nom et prend sa place.
+func replaceOld(url string) (net.Listener, error) {
+	c := http.Client{Timeout: 2 * time.Second}
+	if r, err := c.Post(url+"quitter", "", nil); err == nil {
+		r.Body.Close()
+	}
+	for i := 0; ; i++ {
+		time.Sleep(250 * time.Millisecond)
+		l, err := net.Listen("tcp", webAddr)
+		if err == nil || i == 20 {
+			return l, err
+		}
+	}
 }
 
 func passFile() string { return filepath.Join(dataDir(), "code.bin") }
@@ -349,23 +398,24 @@ func main() {
 	if f, err := os.Create(filepath.Join(dataDir(), "journal.txt")); err == nil {
 		log.SetOutput(f)
 	}
-	log.Println("Télémétrie pilote", version)
+	log.Println("SecondVisor", version)
 	url := "http://" + webAddr + "/"
 	l, err := net.Listen("tcp", webAddr)
-	if err != nil { // déjà lancé : on rouvre seulement la fenêtre
-		c := http.Client{Timeout: 2 * time.Second}
-		if r, e := c.Get(url + "version"); e == nil {
-			b, _ := io.ReadAll(io.LimitReader(r.Body, 100))
-			r.Body.Close()
-			if strings.HasPrefix(string(b), "telemetrie-pilote") {
-				openWindow(url)
-				return
-			}
+	if err != nil {
+		switch v := running(url); {
+		case strings.HasPrefix(v, "secondvisor"): // déjà lancé : on rouvre seulement la fenêtre
+			openWindow(url)
+			return
+		case strings.HasPrefix(v, "telemetrie-pilote"):
+			l, err = replaceOld(url)
 		}
+	}
+	if err != nil {
 		log.Println(err)
 		alert(message("Le port "+webAddr+" est déjà utilisé par un autre programme.", "Port "+webAddr+" is already used by another program."))
 		return
 	}
+	migrate()
 	h := &hub{clients: map[chan string]bool{}, state: "connexion", wake: make(chan struct{}, 1), pass: loadPass(), left: time.Now()}
 	screen, file := screenDir()
 	go h.run()
