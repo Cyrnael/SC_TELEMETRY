@@ -1,14 +1,16 @@
-# Télémétrie pilote
+# SecondVisor
 
 **Français** · [English](README.en.md)
 
-![Télémétrie pilote, un second écran pour Star Citizen, à pied et en cockpit](docs/banniere.jpg)
+![SecondVisor, un second écran pour Star Citizen, à pied et en cockpit](docs/banniere.jpg)
 
 Ta quête, ta santé, tes boucliers, ton carburant et le temps restant avant l'arrivée, en grand sur un second écran. Le programme lit la télémétrie officielle que Star Citizen fournit sur ton PC et l'affiche dans une fenêtre.
 
-[![Télécharger pour Windows, gratuit](docs/telecharger.svg)](https://github.com/Cyrnael/SC_TELEMETRY/raw/main/telechargement/Telemetrie-pilote.zip)
+[![Télécharger pour Windows, gratuit](docs/telecharger.svg)](https://github.com/Cyrnael/SC_TELEMETRY/raw/main/telechargement/SecondVisor.zip)
 
-**[Télécharger Télémétrie pilote 1.3.0 pour Windows](https://github.com/Cyrnael/SC_TELEMETRY/raw/main/telechargement/Telemetrie-pilote.zip)**
+**[Télécharger SecondVisor 1.3.1 pour Windows](https://github.com/Cyrnael/SC_TELEMETRY/raw/main/telechargement/SecondVisor.zip)**
+
+Le programme s'appelait « Télémétrie pilote » jusqu'à la version 1.3.0. SecondVisor reprend ton code du jeu et tes réglages au premier lancement.
 
 **Projet non officiel et indépendant. Il n'est ni approuvé ni soutenu par Roberts Space Industries ou Cloud Imperium Games.**
 
@@ -48,8 +50,8 @@ Le bouton en haut à droite ouvre les paramètres : la langue de l'écran et de 
 
 ## Installer
 
-1. [Télécharge le programme](https://github.com/Cyrnael/SC_TELEMETRY/raw/main/telechargement/Telemetrie-pilote.zip), fais un clic droit sur le fichier, puis **Extraire tout**.
-2. Ouvre le dossier et double-clique sur **Telemetrie pilote.exe**. Il n'est pas signé, donc Windows peut afficher un avertissement au premier lancement.
+1. [Télécharge le programme](https://github.com/Cyrnael/SC_TELEMETRY/raw/main/telechargement/SecondVisor.zip), fais un clic droit sur le fichier, puis **Extraire tout**.
+2. Ouvre le dossier et double-clique sur **SecondVisor.exe**. Il n'est pas signé, donc Windows peut afficher un avertissement au premier lancement.
 3. Dans Star Citizen, ouvre **Options > Comms, FOIP, VR & Head Tracking**, tout en bas, et règle :
 
 | Option du jeu | Valeur |
@@ -66,7 +68,7 @@ Le détail, avec le son et la désinstallation, est dans [LISEZMOI.txt](LISEZMOI
 ## Tes données et le jeu
 
 - **Lecture seule :** aucune action n'est envoyée au jeu et aucun fichier du jeu n'est modifié.
-- **Tout reste sur ton PC :** le programme n'envoie rien sur Internet. Le code d'accès du jeu est chiffré par Windows dans `%LocalAppData%\TelemetriePilote`. Ne le partage jamais, y compris ici.
+- **Tout reste sur ton PC :** le programme n'envoie rien sur Internet. Le code d'accès du jeu est chiffré par Windows dans `%LocalAppData%\SecondVisor`. Ne le partage jamais, y compris ici.
 - **Usage :** gratuit et non commercial.
 - **Limites :** une valeur que le jeu ne transmet pas n'est pas affichée. Le jeu ne donne ni la zone blessée du personnage, ni l'armure du vaisseau séparément de son état général.
 
@@ -99,7 +101,7 @@ Une valeur que le jeu ne transmet pas n'est pas affichée. Le vaisseau en points
 Avec Go 1.26 ou plus récent :
 
 ```sh
-GOOS=windows GOARCH=amd64 go build -trimpath -ldflags "-s -w -H windowsgui" -o "Telemetrie pilote.exe" .
+GOOS=windows GOARCH=amd64 go build -trimpath -ldflags "-s -w -H windowsgui" -o "SecondVisor.exe" .
 ```
 
 L'écran se trouve dans `ecran/`. Il est intégré au programme, mais un dossier `ecran` placé à côté de l'exe est utilisé en priorité : pour changer l'affichage, il suffit de remplacer ce dossier. Ouvrir `ecran/index.html` dans un navigateur lance la démo avec des données simulées. Les textes sont écrits en français dans cette page, et la liste `EN` au début du script en donne la traduction anglaise.

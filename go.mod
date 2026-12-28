@@ -1,4 +1,4 @@
-module telemetriepilote
+module secondvisor
 
 go 1.26.0
 

@@ -1,4 +1,4 @@
-TÉLÉMÉTRIE PILOTE 1.3.0
+SECONDVISOR 1.3.1
 
 English version: see READ ME.txt
 
@@ -11,7 +11,7 @@ dans une fenêtre. Il est en lecture seule : il n'envoie aucune action au jeu et
 ne modifie aucun fichier du jeu.
 
 DÉMARRER
-1. Double-clique sur « Telemetrie pilote.exe ». Une fenêtre s'ouvre.
+1. Double-clique sur « SecondVisor.exe ». Une fenêtre s'ouvre.
 2. Dans Star Citizen : Options > Comms, FOIP, VR & Head Tracking, tout en bas.
    - Game Telemetry : Yes
    - Game Telemetry Debug Info : Yes
@@ -19,6 +19,10 @@ DÉMARRER
    - Local Services Access : Local Only
 3. Clique sur Game Telemetry Passphrase pour copier le code, puis colle-le dans
    la fenêtre du programme. Ce n'est à faire qu'une fois.
+
+SI TU AVAIS « TÉLÉMÉTRIE PILOTE »
+C'est le même programme, avec un nouveau nom. SecondVisor reprend ton code du jeu
+et tes réglages au premier lancement. Tu peux ensuite supprimer l'ancien dossier.
 
 LANGUE ET SON
 Le bouton Paramètres, en haut à droite, permet de choisir français ou anglais et de
@@ -30,12 +34,12 @@ de femme dans cette langue, trois bips la remplacent.
 
 TES DONNÉES
 Tout reste sur ce PC. Le programme n'envoie rien sur Internet. Le code est
-enregistré chiffré par Windows dans %LocalAppData%\TelemetriePilote, avec un
+enregistré chiffré par Windows dans %LocalAppData%\SecondVisor, avec un
 petit journal technique sans donnée de jeu. L'historique n'est pas conservé.
 
 DÉSINSTALLER
 Ferme la fenêtre et attends 5 minutes : le programme s'arrête tout seul. Supprime
-ensuite ce dossier et %LocalAppData%\TelemetriePilote.
+ensuite ce dossier et %LocalAppData%\SecondVisor.
 
 LIMITES
 Le jeu ne transmet pas la zone blessée du personnage, ni l'armure du vaisseau

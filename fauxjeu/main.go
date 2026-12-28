@@ -14,7 +14,7 @@ import (
 	"google.golang.org/grpc/status"
 	"google.golang.org/protobuf/encoding/protojson"
 
-	"telemetriepilote/telemetry"
+	"secondvisor/telemetry"
 )
 
 type srv struct {

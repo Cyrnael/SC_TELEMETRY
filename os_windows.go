@@ -43,7 +43,7 @@ func unprotect(b []byte) ([]byte, error) {
 // L'option de lecture automatique laisse la voix « alerte missile » parler sans clic préalable.
 // Edge l'ignore s'il est déjà ouvert : l'écran propose alors un bouton.
 func openWindow(url string) {
-	if os.Getenv("TP_SANS_FENETRE") != "" {
+	if os.Getenv("SV_SANS_FENETRE") != "" {
 		return
 	}
 	for _, v := range []string{"ProgramFiles(x86)", "ProgramFiles"} {
@@ -73,6 +73,6 @@ func message(fr, en string) string {
 
 func alert(s string) {
 	t, _ := windows.UTF16PtrFromString(s)
-	c, _ := windows.UTF16PtrFromString("Télémétrie pilote")
+	c, _ := windows.UTF16PtrFromString("SecondVisor")
 	windows.MessageBox(0, t, c, windows.MB_OK|windows.MB_ICONINFORMATION)
 }
