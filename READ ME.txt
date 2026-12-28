@@ -47,4 +47,4 @@ distance nor their speed.
 LICENCES
 The data format comes from the Star Citizen SDK, under the "Star Citizen Developer
 Terms and Licence": see the licences folder. Free, non-commercial use. Help and
-questions: https://github.com/Cyrnael/SC_TELEMETRY/issues
+questions: https://github.com/Cyrnael/SC_TELEMETRY_SecondVisor/issues
